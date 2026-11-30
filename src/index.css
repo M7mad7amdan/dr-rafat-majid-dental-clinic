@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-primary: #0E2B49;
+  --color-brand-primary-hover: #193D59;
+  --color-brand-accent: #A37E63;
+  --color-brand-accent-dark: #805B43;
+  --color-brand-cream: #F1EADA;
+  --color-brand-surface: #FAF8F3;
+  --color-brand-border: #E2D5C3;
+  --color-brand-muted: #625E58;
+}
+
+:root {
+  font-family: "IBM Plex Sans Arabic", "Tajawal", Arial, sans-serif;
+  color: var(--color-brand-primary);
+  background: var(--color-brand-surface);
+  font-synthesis: none;
+}
+
+html {
+  scroll-padding-top: 94px;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+#root {
+  min-height: 100vh;
+  padding-top: 82px;
+}
+
+button {
+  cursor: pointer;
+}
+
+::selection {
+  background: var(--color-brand-border);
+  color: var(--color-brand-primary);
+}
+
+@media (min-width: 640px) {
+  html { scroll-padding-top: 116px; }
+  #root { padding-top: 104px; }
+}
+:root {
+  --font-heading: "IBM Plex Sans Arabic", sans-serif;
+  --font-body: "Tajawal", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
+  direction: rtl;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: #faf8f3;
+  color: #0e2b49;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: var(--font-body);
+}
+
+::selection {
+  background: #a37e63;
+  color: #ffffff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
