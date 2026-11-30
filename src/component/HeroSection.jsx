@@ -3,9 +3,6 @@ import { ArrowUpLeft, CalendarDays } from "lucide-react";
 
 const CLINIC_IMAGE = "/Photos/HeroImg/ClinicImg.jpeg";
 
-const DOCTOR_IMAGE =
-  "/Photos/HeroImg/DoctorWithOutBackgroundImg.png";
-
 const EASE = [0.22, 1, 0.36, 1];
 
 export default function Hero() {
@@ -44,7 +41,7 @@ export default function Hero() {
         aria-labelledby="clinic-hero-title"
         className="relative isolate overflow-hidden bg-brand-surface"
       >
-        <div className="relative isolate overflow-hidden bg-[#0F2C48]">
+        <div className="relative isolate flex min-h-[540px] items-center overflow-hidden bg-[#0F2C48] sm:min-h-[600px] lg:min-h-[650px] xl:min-h-[750px]">
           <motion.img
             src={CLINIC_IMAGE}
             alt="عيادات الدكتور رأفت ماجد لطب وتجميل وزراعة الأسنان"
@@ -63,7 +60,7 @@ export default function Hero() {
             }}
             fetchPriority="high"
             draggable={false}
-            className="pointer-events-none absolute inset-0 -z-30 h-full w-full select-none object-cover object-[48%_center] lg:object-center"
+            className="pointer-events-none absolute inset-0 -z-30 h-full w-full select-none object-cover object-center"
           />
 
           <div
@@ -73,11 +70,11 @@ export default function Hero() {
 
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(0,0,0,0.62)_0%,rgba(0,0,0,0.40)_35%,rgba(0,0,0,0.15)_68%,rgba(0,0,0,0.05)_100%)] lg:bg-[linear-gradient(270deg,rgba(0,0,0,0.65)_0%,rgba(0,0,0,0.48)_32%,rgba(0,0,0,0.16)_65%,rgba(0,0,0,0.03)_100%)]"
+            className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(0,0,0,0.25)_0%,rgba(0,0,0,0.55)_50%,rgba(0,0,0,0.25)_100%)] lg:bg-[linear-gradient(270deg,rgba(0,0,0,0.65)_0%,rgba(0,0,0,0.48)_32%,rgba(0,0,0,0.16)_65%,rgba(0,0,0,0.03)_100%)]"
           />
 
-          <div className="relative mx-auto grid w-full max-w-[1600px] grid-cols-1 items-center lg:min-h-[650px] lg:grid-cols-[1.05fr_0.95fr] xl:min-h-[750px]">
-            <div className="relative z-20 mx-auto w-full max-w-[750px] px-6 pb-6 pt-12 text-center sm:px-10 sm:pt-16 lg:mx-0 lg:px-0 lg:py-20 lg:pr-16 lg:text-right xl:pr-24">
+          <div className="relative z-20 mx-auto w-full max-w-[1600px] px-6 py-16 sm:px-10 sm:py-20 lg:px-16 lg:py-24 xl:px-24">
+            <div className="mx-auto w-full max-w-[750px] text-center lg:mx-0 lg:text-right">
               <motion.div
                 {...entrance(0.1, 15)}
                 className="mb-5 flex flex-col items-center gap-1.5 lg:mb-7 lg:items-start"
@@ -103,7 +100,7 @@ export default function Hero() {
                     delay: reducedMotion ? 0 : 0.2,
                     ease: EASE,
                   }}
-                  className="mt-3 h-[2px] w-14 rounded-full bg-[#D7B99E] lg:origin-right lg:w-20"
+                  className="mt-3 h-[2px] w-14 rounded-full bg-[#D7B99E] lg:w-20 lg:origin-right"
                 />
               </motion.div>
 
@@ -174,37 +171,6 @@ export default function Hero() {
                 </motion.a>
               </motion.div>
             </div>
-
-            <motion.div
-              initial={
-                reducedMotion
-                  ? false
-                  : {
-                      opacity: 0,
-                      y: 40,
-                      scale: 0.98,
-                    }
-              }
-              animate={{
-                opacity: 1,
-                y: 0,
-                scale: 1,
-              }}
-              transition={{
-                duration: reducedMotion ? 0 : 1.15,
-                delay: reducedMotion ? 0 : 0.3,
-                ease: EASE,
-              }}
-              className="relative z-10 flex h-[clamp(290px,85vw,460px)] w-full items-end justify-center self-end sm:h-[500px] lg:h-[620px] lg:justify-center xl:h-[710px]"
-            >
-              <motion.img
-                src={DOCTOR_IMAGE}
-                alt="الدكتور رأفت ماجد"
-                fetchPriority="high"
-                draggable={false}
-                className="pointer-events-none relative z-10 block h-full w-full max-w-[95%] select-none object-contain object-bottom drop-shadow-[0_10px_30px_rgba(0,0,0,0.16)] sm:max-w-[85%] lg:max-w-full"
-              />
-            </motion.div>
           </div>
         </div>
 

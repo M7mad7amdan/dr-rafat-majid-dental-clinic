@@ -1,7 +1,7 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { Link, useParams, useLocation } from "react-router-dom";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowUpLeft, ArrowRight, CalendarDays } from "lucide-react";
+import { ArrowUpLeft, ArrowRight, ArrowLeft, CalendarDays } from "lucide-react";
 import { services, chooseServiceForBooking } from "../data/services";
 
 const base = "https://dr-rafat-majid-dental-clinic.vercel.app";
@@ -42,6 +42,45 @@ export function BookingLink({ service, className = "", onBook }) {
       <CalendarDays size={20} aria-hidden="true" />
       احجز الخدمة
     </Link>
+  );
+}
+
+export function TreatmentQuickDetails({ service }) {
+  const railRef = useRef(null);
+  const reduced = useReducedMotion();
+  const images = service.gallery?.length ? service.gallery : [service.image];
+
+  function move(direction) {
+    const rail = railRef.current;
+    if (!rail) return;
+    const width = rail.firstElementChild?.getBoundingClientRect().width || 150;
+    rail.scrollBy({ left: direction * (width + 12), behavior: reduced ? "auto" : "smooth" });
+  }
+
+  return (
+    <div className="space-y-6">
+      <div className="text-center">
+        <p className="mb-2 text-sm font-semibold text-[#805B43]">{service.subtitle}</p>
+        <h2 id="service-dialog-title" className="text-2xl font-bold leading-[1.6] sm:text-3xl">{service.title}</h2>
+      </div>
+      <p className="text-sm leading-[2] text-[#625E58] sm:text-base">{service.description}</p>
+      <div>
+        <div ref={railRef} dir="rtl" tabIndex={0} role="region" aria-label="معرض الصور التوضيحية للخدمة" className="flex snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden focus-visible:outline-2 focus-visible:outline-[#A37E63]">
+          {images.map((src, index) => (
+            <div key={`${src}-${index}`} className="relative aspect-[4/3] w-[46%] shrink-0 snap-start overflow-hidden rounded-2xl border border-[#DCD0BE] bg-[#E2D5C3] sm:w-[31%]">
+              <p className="absolute inset-0 grid place-items-center p-2 text-center text-xs text-[#805B43]">الصورة غير متاحة</p>
+              <img src={src} alt={`صورة توضيحية ${index + 1} لخدمة ${service.title}`} loading="lazy" draggable={false} onError={(event) => { event.currentTarget.style.display = "none"; }} className="relative h-full w-full object-cover" />
+            </div>
+          ))}
+        </div>
+        <div className="mt-3 flex items-center justify-center gap-3">
+          <button type="button" onClick={() => move(1)} aria-label="الصورة السابقة" className="flex h-10 w-10 items-center justify-center rounded-full border border-[#A37E63]/50 text-[#0F2C48] hover:bg-[#A37E63]/15 focus-visible:outline-2 focus-visible:outline-[#805B43]"><ArrowRight size={19}/></button>
+          {/* <p className="text-xs text-[#805B43]">صور توضيحية مؤقتة</p> */}
+          <button type="button" onClick={() => move(-1)} aria-label="الصورة التالية" className="flex h-10 w-10 items-center justify-center rounded-full bg-[#0F2C48] text-white hover:bg-[#193B59] focus-visible:outline-2 focus-visible:outline-[#805B43]"><ArrowLeft size={19}/></button>
+        </div>
+      </div>
+      <p className="rounded-2xl border border-dashed border-[#A37E63]/50 py-6 text-center font-medium text-[#625E58]">بانتظار المحتوى</p>
+    </div>
   );
 }
 
