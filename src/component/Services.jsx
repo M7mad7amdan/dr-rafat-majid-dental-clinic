@@ -1,9 +1,8 @@
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowLeft, ArrowRight, ArrowUpLeft, Sparkles, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpLeft, Sparkles } from "lucide-react";
 import { Link } from "react-router-dom";
 import { services } from "../data/services";
-import { BookingLink, TreatmentQuickDetails } from "./TreatmentPages";
 
 function ToothIllustration({ mark, }) {
     const gradientId = useId().replace(/:/g, "");
@@ -153,7 +152,7 @@ function ServiceImage({ service }) {
       {!failed && (<img src={imageUrl} alt={`صورة فوتوغرافية توضيحية مرتبطة بخدمة ${service.title}، وليست من حالات العيادة`} loading="lazy" decoding="async" draggable={false} onLoad={() => setLoaded(true)} onError={() => setFailed(true)} className={`absolute inset-0 h-full w-full object-cover transition-[opacity,transform] duration-700 ${showImage ? "opacity-100" : "opacity-0"}`}/>)}
     </div>);
 }
-function ServiceCard({ service, index, onOpen, reducedMotion }) {
+function ServiceCard({ service, index, reducedMotion }) {
   return (
     <motion.article className="relative h-[440px] w-[88%] shrink-0 snap-start sm:h-[470px] sm:w-[calc(50%_-_10px)] lg:h-[486px] lg:w-[calc(33.333333%_-_13.333333px)]" whileHover={reducedMotion ? undefined : { y: -4 }} transition={{ duration: 0.3 }} aria-label={`خدمة ${service.title}`}>
       <div className="absolute inset-0 overflow-hidden rounded-[28px] border border-[#DCD0BE] bg-[#F1EADA] shadow-[0_18px_40px_rgba(15,44,72,0.11)]">
@@ -168,46 +167,9 @@ function ServiceCard({ service, index, onOpen, reducedMotion }) {
           <h3 className="max-w-[94%] text-[23px] font-bold leading-[1.55] text-white sm:text-[25px]">{service.title}</h3>
           <p className="mt-4 flex items-center gap-2 text-sm font-semibold text-[#F1EADA]"><ArrowUpLeft size={18} aria-hidden="true"/> اضغط لتفاصيل الخدمة</p>
         </div>
-        <button type="button" onClick={onOpen} aria-haspopup="dialog" aria-label={`عرض تفاصيل ${service.title}`} className="absolute inset-0 z-10 cursor-pointer rounded-[28px] focus-visible:outline-4 focus-visible:outline-offset-[-4px] focus-visible:outline-[#A37E63]"/>
+        <Link to={`/treatments/${service.id}`} aria-label={`عرض تفاصيل ${service.title}`} className="absolute inset-0 z-10 cursor-pointer rounded-[28px] focus-visible:outline-4 focus-visible:outline-offset-[-4px] focus-visible:outline-[#A37E63]"/>
       </div>
     </motion.article>
-  );
-}
-
-function ServiceDialog({ service, onClose, reducedMotion }) {
-  const dialogRef = useRef(null);
-  const closeRef = useRef(null);
-
-  useEffect(() => {
-    const dialog = dialogRef.current;
-    const previousOverflow = document.body.style.overflow;
-    const previousFocus = document.activeElement;
-    if (!dialog.open) dialog.showModal();
-    document.body.style.overflow = "hidden";
-    closeRef.current?.focus({ preventScroll: true });
-    return () => {
-      if (dialog.open) dialog.close();
-      document.body.style.overflow = previousOverflow;
-      if (previousFocus instanceof HTMLElement && previousFocus.isConnected) previousFocus.focus({ preventScroll: true });
-    };
-  }, []);
-
-  return (
-    <dialog ref={dialogRef} dir="rtl" aria-labelledby="service-dialog-title" onCancel={(event) => { event.preventDefault(); onClose(); }} onClick={(event) => { if (event.target === event.currentTarget) onClose(); }} className="fixed inset-0 m-auto max-h-[calc(100dvh-32px)] w-[calc(100%-24px)] max-w-[700px] overflow-hidden rounded-[28px] border border-[#A37E63]/50 bg-[#F1EADA] p-0 text-[#0F2C48] shadow-2xl backdrop:bg-[#0F2C48]/65 backdrop:backdrop-blur-sm sm:w-[calc(100%-48px)]">
-      <motion.div initial={reducedMotion ? false : { opacity: 0, y: 12, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: reducedMotion ? 0 : 0.3 }} className="flex max-h-[calc(100dvh-36px)] min-h-0 flex-col">
-        <div className="flex shrink-0 items-center justify-between border-b border-[#DCD0BE] px-5 py-3 sm:px-8">
-          <p className="text-sm font-semibold text-[#805B43]">تفاصيل الخدمة</p>
-          <button ref={closeRef} type="button" onClick={onClose} aria-label="إغلاق تفاصيل الخدمة" className="flex h-11 w-11 items-center justify-center rounded-full border border-[#A37E63]/40 bg-[#A37E63]/10 transition-colors hover:bg-[#0F2C48] hover:text-white focus-visible:outline-2 focus-visible:outline-[#805B43]"><X size={21}/></button>
-        </div>
-        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-6 sm:px-9 sm:py-8">
-          <TreatmentQuickDetails service={service}/>
-        </div>
-        <div className="grid shrink-0 gap-2 border-t border-[#DCD0BE] bg-[#F1EADA] px-5 pb-[max(16px,env(safe-area-inset-bottom))] pt-4 sm:grid-cols-2 sm:px-8">
-          <BookingLink service={service} onBook={onClose}/>
-          <Link to={`/treatments/${service.id}`} onClick={onClose} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-[#A37E63]/60 px-3 text-sm font-bold transition-colors hover:bg-[#A37E63]/10 focus-visible:outline-2 focus-visible:outline-[#805B43]">صفحة العلاج الكاملة <ArrowUpLeft size={17}/></Link>
-        </div>
-      </motion.div>
-    </dialog>
   );
 }
 
@@ -216,7 +178,6 @@ export default function Services() {
     const railRef = useRef(null);
     const [activeIndex, setActiveIndex] = useState(0);
     const [perPage, setPerPage] = useState(1);
-    const [selectedService, setSelectedService] = useState(null);
     const maxStart = Math.max(0, services.length - perPage);
     const visibleIndex = Math.min(activeIndex, maxStart);
     useEffect(() => {
@@ -262,8 +223,8 @@ export default function Services() {
     return (<section id="services" dir="rtl" aria-labelledby="services-heading" className="scroll-mt-28 overflow-hidden bg-[#F1EADA] py-20 text-[#0F2C48] md:py-28" style={{ fontFamily: '"IBM Plex Sans Arabic", "Tajawal", sans-serif' }}>
       <div className="mx-auto max-w-7xl px-4 sm:px-8 lg:px-10">
         <motion.header initial={reducedMotion ? false : { opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: reducedMotion ? 0 : 0.65 }} className="mx-auto max-w-3xl text-center">
-          <p className="mb-4 text-sm font-semibold text-[#805B43]">خدمات عيادتنا</p>
-          <h2 id="services-heading" className="text-[37px] font-bold leading-[1.4] sm:text-5xl lg:text-[58px]">
+          <p className="mb-4 text-lg font-semibold text-[#805B43] sm:text-xl">خدمات عيادتنا</p>
+          <h2 id="services-heading" className="text-[clamp(1.3rem,3vw,2.25rem)] font-bold leading-[1.65]">
             كل ابتسامة تستحق عناية خاصة
           </h2>
           <p className="mx-auto mt-5 max-w-2xl text-sm leading-8 text-[#625E58] sm:text-base">
@@ -304,9 +265,9 @@ export default function Services() {
           </div>
         </div>
         <div ref={railRef} onScroll={syncActiveOnScroll} role="region" aria-label="معرض خدمات العيادة" className="mt-6 flex snap-x snap-mandatory gap-5 overflow-x-auto overscroll-x-contain px-1 pb-9 pt-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" style={{ scrollPaddingInline: "4px" }}>
-          {services.map((service, index) => (<ServiceCard key={service.id} service={service} index={index} reducedMotion={reducedMotion} onOpen={() => setSelectedService(service)}/>))}
+          {services.map((service, index) => (<ServiceCard key={service.id} service={service} index={index} reducedMotion={reducedMotion}/>))}
         </div>
       </div>
-      {selectedService && <ServiceDialog key={selectedService.id} service={selectedService} onClose={() => setSelectedService(null)} reducedMotion={reducedMotion}/>}
+
     </section>);
 }

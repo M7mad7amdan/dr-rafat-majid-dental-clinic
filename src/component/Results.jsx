@@ -6,7 +6,7 @@ import {
   motion,
   useReducedMotion,
 } from "framer-motion";
-import { ArrowUpLeft, ChevronLeft, ChevronRight, Plus, X } from "lucide-react";
+import { ArrowUpLeft, ChevronLeft, ChevronRight, X } from "lucide-react";
 
 const results = [
   {
@@ -16,8 +16,7 @@ const results = [
     alt: "صور مقارنة قبل وبعد للحالة الأولى",
     title: "ابتسامة بثقة متجددة",
     subtitle: "فرق يظهر في تفاصيل الابتسامة",
-    description:
-      "تُظهر الصور التغيّر في مظهر الابتسامة قبل العلاج وبعده، مع الاهتمام بتناسق الأسنان ومظهرها العام.",
+    description: "بانتظار المحتوى",
   },
   {
     id: "patient-result-02",
@@ -26,8 +25,7 @@ const results = [
     alt: "صور مقارنة قبل وبعد للحالة الثانية",
     title: "جمال في كل تفصيلة",
     subtitle: "عناية بالمظهر والتناسق الطبيعي",
-    description:
-      "مقارنة بصرية توضح اختلاف مظهر الأسنان والابتسامة بين الصورتين، وتبرز أهمية العناية بالتفاصيل الجمالية.",
+    description: "بانتظار المحتوى",
   },
   {
     id: "patient-result-03",
@@ -36,8 +34,7 @@ const results = [
     alt: "صور مقارنة قبل وبعد للحالة الثالثة",
     title: "لمسة جمالية متناسقة",
     subtitle: "تفاصيل تصنع فرقًا في الابتسامة",
-    description:
-      "تُبرز الصور التغيّر في شكل الابتسامة وتناسق الأسنان. تختلف خيارات العلاج والنتائج بحسب تقييم كل حالة.",
+    description: "بانتظار المحتوى",
   },
   {
     id: "patient-result-04",
@@ -46,8 +43,7 @@ const results = [
     alt: "صور متعددة لنتائج الحالة الرابعة",
     title: "لكل ابتسامة حكاية",
     subtitle: "رحلة نحو ابتسامة أكثر تناسقًا",
-    description:
-      "مجموعة صور توضح جوانب مختلفة من مظهر الابتسامة، مع إبراز التفاصيل التي تسهم في جمالها وتناسقها.",
+    description: "بانتظار المحتوى",
   },
 ];
 
@@ -331,7 +327,7 @@ export default function Results() {
                   onClick={(event) => openResult(result, event)}
                   aria-haspopup="dialog"
                   aria-label={`عرض تفاصيل ${result.title}`}
-                  className="group relative flex h-[390px] w-full flex-col overflow-hidden rounded-[26px] border border-[#DCD0BE] bg-white text-right shadow-[0_12px_36px_rgba(15,44,72,0.07)] outline-offset-4 transition-shadow duration-300 hover:shadow-[0_22px_55px_rgba(15,44,72,0.14)] focus-visible:outline-2 focus-visible:outline-[#805B43]"
+                  className="group relative flex h-[430px] w-full flex-col overflow-hidden rounded-[26px] border border-[#DCD0BE] bg-white text-right shadow-[0_12px_36px_rgba(15,44,72,0.07)] outline-offset-4 transition-shadow duration-300 hover:shadow-[0_22px_55px_rgba(15,44,72,0.14)] focus-visible:outline-2 focus-visible:outline-[#805B43]"
                   whileHover={reduceMotion ? undefined : { y: -6 }}
                   transition={transition}
                 >
@@ -361,8 +357,8 @@ export default function Results() {
                     </div>
                   </div>
 
-                  <div className="flex min-h-0 flex-1 items-center justify-between gap-3 px-5 py-5">
-                    <div className="min-w-0 flex-1">
+                  <div className="flex min-h-0 flex-1 flex-col items-start justify-between gap-3 px-5 py-4">
+                    <div className="min-w-0 w-full">
                       <motion.h3
                         layoutId={`result-title-${result.id}`}
                         className="text-[19px] font-bold leading-[1.6] text-[#0F2C48] xl:text-[20px]"
@@ -376,9 +372,9 @@ export default function Results() {
 
                     <div
                       aria-hidden="true"
-                      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#0F2C48] text-white transition-all duration-300 group-hover:rotate-90 group-hover:bg-[#805B43]"
+                      className="flex min-h-10 w-full shrink-0 items-center justify-center gap-2 rounded-full bg-[#0F2C48] px-3 text-sm font-bold text-white transition-colors duration-300 group-hover:bg-[#805B43]"
                     >
-                      <Plus size={21} aria-hidden="true" />
+                      تفاصيل النتيجة <ArrowUpLeft size={17} aria-hidden="true" />
                     </div>
                   </div>
                 </motion.button>

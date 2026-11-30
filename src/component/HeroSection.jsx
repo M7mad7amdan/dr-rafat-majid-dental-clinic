@@ -1,11 +1,10 @@
 import { motion, useReducedMotion } from "framer-motion";
-import {
-  ArrowUpLeft,
-  CalendarDays,
-  MapPin,
-} from "lucide-react";
+import { ArrowUpLeft, CalendarDays } from "lucide-react";
 
 const CLINIC_IMAGE = "/Photos/HeroImg/ClinicImg.jpeg";
+
+const DOCTOR_IMAGE =
+  "/Photos/HeroImg/DoctorWithOutBackgroundImg.png";
 
 const EASE = [0.22, 1, 0.36, 1];
 
@@ -43,142 +42,82 @@ export default function Hero() {
         id="home"
         dir="rtl"
         aria-labelledby="clinic-hero-title"
-        className="relative isolate overflow-hidden bg-brand-surface text-brand-primary"
+        className="relative isolate overflow-hidden bg-brand-surface"
       >
-        <div className="relative isolate overflow-hidden">
-          <div className="absolute inset-0 -z-10 hidden overflow-hidden lg:block">
-            <motion.img
-              src={CLINIC_IMAGE}
-              alt=""
-              initial={
-                reducedMotion
-                  ? false
-                  : { opacity: 0, scale: 1.045 }
-              }
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{
-                duration: reducedMotion ? 0 : 1.6,
-                ease: EASE,
-              }}
-              fetchPriority="high"
-              className="h-full w-full object-cover object-center"
-            />
+        <div className="relative isolate overflow-hidden bg-[#0F2C48]">
+          <motion.img
+            src={CLINIC_IMAGE}
+            alt="عيادات الدكتور رأفت ماجد لطب وتجميل وزراعة الأسنان"
+            initial={
+              reducedMotion
+                ? false
+                : { opacity: 0, scale: 1.045 }
+            }
+            animate={{
+              opacity: 1,
+              scale: 1,
+            }}
+            transition={{
+              duration: reducedMotion ? 0 : 1.6,
+              ease: EASE,
+            }}
+            fetchPriority="high"
+            draggable={false}
+            className="pointer-events-none absolute inset-0 -z-30 h-full w-full select-none object-cover object-[48%_center] lg:object-center"
+          />
 
-            <div className="absolute inset-0 bg-[linear-gradient(270deg,#F1EADA_0%,rgba(241,234,218,0.98)_20%,rgba(241,234,218,0.88)_37%,rgba(241,234,218,0.38)_58%,rgba(241,234,218,0.04)_85%)]" />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 -z-20 bg-black/25"
+          />
 
-            <div className="absolute inset-0 bg-gradient-to-t from-brand-surface/60 via-transparent to-transparent" />
-          </div>
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(0,0,0,0.62)_0%,rgba(0,0,0,0.40)_35%,rgba(0,0,0,0.15)_68%,rgba(0,0,0,0.05)_100%)] lg:bg-[linear-gradient(270deg,rgba(0,0,0,0.65)_0%,rgba(0,0,0,0.48)_32%,rgba(0,0,0,0.16)_65%,rgba(0,0,0,0.03)_100%)]"
+          />
 
-<div className="relative isolate h-[clamp(330px,88vw,560px)] w-full overflow-hidden bg-brand-surface lg:hidden">            <motion.img
-              src={CLINIC_IMAGE}
-              alt="عيادات الدكتور رأفت ماجد لطب وتجميل وزراعة الأسنان"
-              initial={
-                reducedMotion
-                  ? false
-                  : { opacity: 0, scale: 1.045 }
-              }
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{
-                duration: reducedMotion ? 0 : 1.2,
-                ease: EASE,
-              }}
-              fetchPriority="high"
-              className="absolute inset-0 h-full w-full object-cover object-center"
-            />
-
-            <div className="absolute inset-0 bg-gradient-to-t from-brand-surface/45 via-transparent to-transparent" />
-
-            <svg
-              viewBox="0 0 500 100"
-              preserveAspectRatio="none"
-              aria-hidden="true"
-className="pointer-events-none absolute inset-x-0 bottom-[-1px] z-20 h-[52px] w-full sm:h-[72px]"            >
-              <path
-                d="M0 36 C145 95 325 85 500 8 L500 100 L0 100 Z"
-                fill="#F1EADA"
-                fillOpacity="0.55"
-                stroke="#FFFFFF"
-                strokeOpacity="0.6"
-              />
-
-              <path
-                d="M0 53 C155 106 340 95 500 25 L500 100 L0 100 Z"
-                fill="#F1EADA"
-              />
-            </svg>
-          </div>
-
-          <div className="relative z-10 mx-auto flex max-w-[1600px] items-center px-6 pb-12 pt-5 sm:px-10 sm:pb-16 lg:min-h-[650px] lg:px-16 lg:py-20 xl:min-h-[720px] xl:px-24">
-            <div className="relative w-full max-w-[680px] text-right">
+          <div className="relative mx-auto grid w-full max-w-[1600px] grid-cols-1 items-center lg:min-h-[650px] lg:grid-cols-[1.05fr_0.95fr] xl:min-h-[750px]">
+            <div className="relative z-20 mx-auto w-full max-w-[750px] px-6 pb-6 pt-12 text-center sm:px-10 sm:pt-16 lg:mx-0 lg:px-0 lg:py-20 lg:pr-16 lg:text-right xl:pr-24">
               <motion.div
                 {...entrance(0.1, 15)}
-                className="mb-5 flex items-center gap-3 lg:mb-7"
+                className="mb-5 flex flex-col items-center gap-1.5 lg:mb-7 lg:items-start"
               >
+                <p className="text-lg font-bold leading-relaxed text-[#F1EADA] sm:text-xl lg:text-2xl">
+                  عيادات د. رأفت ماجد
+                </p>
+
+                <p className="text-sm font-medium text-[#F1EADA]/90 sm:text-base lg:text-lg">
+                  طب وتجميل وزراعة الأسنان
+                </p>
+
                 <motion.div
+                  aria-hidden="true"
                   initial={
                     reducedMotion
                       ? false
-                      : { scaleY: 0 }
+                      : { scaleX: 0 }
                   }
-                  animate={{ scaleY: 1 }}
+                  animate={{ scaleX: 1 }}
                   transition={{
-                    duration: reducedMotion ? 0 : 0.7,
+                    duration: reducedMotion ? 0 : 0.8,
                     delay: reducedMotion ? 0 : 0.2,
+                    ease: EASE,
                   }}
-                  aria-hidden="true"
-                  className="h-12 w-[3px] shrink-0 origin-top rounded-full bg-brand-accent sm:h-14"
+                  className="mt-3 h-[2px] w-14 rounded-full bg-[#D7B99E] lg:origin-right lg:w-20"
                 />
-
-                <div>
-                  <p className="text-[17px] font-bold leading-7 text-brand-primary sm:text-xl lg:text-2xl">
-                    عيادات د. رأفت ماجد
-                  </p>
-
-                  <p className="mt-1 text-sm font-medium text-brand-accent-dark sm:text-base lg:text-lg">
-                    طب وتجميل وزراعة الأسنان
-                  </p>
-                </div>
               </motion.div>
 
               <motion.h1
                 {...entrance(0.2, 30)}
                 id="clinic-hero-title"
-                className="text-[clamp(2rem,8.4vw,3.3rem)] font-bold leading-[1.35] tracking-tight text-brand-primary lg:text-[clamp(3rem,4.5vw,5.2rem)]"
+                className="text-[clamp(2rem,8vw,3.8rem)] font-bold leading-[1.4] text-white drop-shadow-[0_4px_18px_rgba(0,0,0,0.25)] lg:text-[clamp(3rem,4.5vw,5rem)]"
               >
                 دقّة تستحق ثقتك
               </motion.h1>
 
-              <motion.svg
-                viewBox="0 0 380 35"
-                fill="none"
-                aria-hidden="true"
-                className="mt-1 h-5 w-[48%] max-w-[350px] text-brand-accent sm:h-7"
-              >
-                <motion.path
-                  d="M8 27 C104 3 277 3 372 27"
-                  stroke="currentColor"
-                  strokeWidth="2.8"
-                  strokeLinecap="round"
-                  initial={
-                    reducedMotion
-                      ? false
-                      : { pathLength: 0, opacity: 0 }
-                  }
-                  animate={{
-                    pathLength: 1,
-                    opacity: 1,
-                  }}
-                  transition={{
-                    duration: reducedMotion ? 0 : 1.3,
-                    delay: reducedMotion ? 0 : 0.4,
-                    ease: EASE,
-                  }}
-                />
-              </motion.svg>
-
               <motion.p
                 {...entrance(0.35)}
-                className="mt-5 max-w-[580px] text-[16px] font-medium leading-[1.95] text-brand-muted sm:text-lg lg:mt-6 lg:text-xl lg:leading-[2.05]"
+                className="mx-auto mt-4 max-w-[550px] text-[15px] font-medium leading-[1.95] text-[#F1EADA] sm:mt-5 sm:text-lg lg:mx-0 lg:mt-6 lg:text-xl lg:leading-[2.05]"
               >
                 عناية متكاملة بأسنانك في بيئة مريحة،
                 تجمع بين الخبرة السريرية والتقنيات
@@ -187,23 +126,24 @@ className="pointer-events-none absolute inset-x-0 bottom-[-1px] z-20 h-[52px] w-
 
               <motion.div
                 {...entrance(0.45)}
-                className="mt-7 grid grid-cols-2 gap-3 min-[480px]:flex min-[480px]:flex-wrap sm:gap-4 lg:mt-9"
+                className="mx-auto mt-6 flex w-full max-w-[340px] flex-col gap-3 sm:max-w-[520px] sm:flex-row sm:justify-center lg:mx-0 lg:mt-9 lg:justify-start"
               >
                 <motion.a
                   href="#contact"
                   whileHover={
-                    reducedMotion ? undefined : { y: -4 }
+                    reducedMotion
+                      ? undefined
+                      : { y: -4 }
                   }
                   whileTap={
                     reducedMotion
                       ? undefined
                       : { scale: 0.97 }
                   }
-                  className="group relative inline-flex min-h-[52px] items-center justify-center gap-2 overflow-hidden rounded-full border border-brand-primary bg-brand-primary px-3 text-[clamp(12px,3.6vw,16px)] font-bold text-white shadow-[0_10px_30px_rgba(15,44,72,0.18)] transition-colors duration-300 hover:bg-brand-primary-hover sm:min-h-[60px] sm:px-8 sm:text-lg"
+                  className="inline-flex min-h-[48px] flex-1 items-center justify-center gap-2.5 rounded-full border border-[#A37E63] bg-[#A37E63] px-6 text-sm font-bold text-[#081D32] shadow-[0_8px_25px_rgba(0,0,0,0.15)] transition-colors duration-300 hover:border-[#DCD0BE] hover:bg-[#DCD0BE] sm:min-h-[54px] sm:text-base lg:flex-none lg:px-8"
                 >
                   <CalendarDays
                     size={19}
-                    className="shrink-0"
                     aria-hidden="true"
                   />
 
@@ -213,40 +153,66 @@ className="pointer-events-none absolute inset-x-0 bottom-[-1px] z-20 h-[52px] w-
                 <motion.a
                   href="#results"
                   whileHover={
-                    reducedMotion ? undefined : { y: -4 }
+                    reducedMotion
+                      ? undefined
+                      : { y: -4 }
                   }
                   whileTap={
                     reducedMotion
                       ? undefined
                       : { scale: 0.97 }
                   }
-                  className="group inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full border border-brand-accent/60 bg-brand-surface/85 px-3 text-[clamp(12px,3.6vw,16px)] font-bold text-brand-primary backdrop-blur-md transition-colors duration-300 hover:border-brand-accent hover:bg-brand-accent/10 sm:min-h-[60px] sm:px-8 sm:text-lg"
+                  className="group inline-flex min-h-[48px] flex-1 items-center justify-center gap-2.5 rounded-full border border-[#F1EADA]/80 bg-white/5 px-6 text-sm font-bold text-white backdrop-blur-sm transition-colors duration-300 hover:bg-[#F1EADA] hover:text-[#0F2C48] sm:min-h-[54px] sm:text-base lg:flex-none lg:px-8"
                 >
                   شاهد حالاتنا
 
                   <ArrowUpLeft
                     size={19}
                     aria-hidden="true"
-                    className="shrink-0 transition-transform duration-300 motion-safe:group-hover:-translate-x-1 motion-safe:group-hover:-translate-y-1"
+                    className="transition-transform duration-300 motion-safe:group-hover:-translate-x-1 motion-safe:group-hover:-translate-y-1"
                   />
                 </motion.a>
               </motion.div>
-
-              <motion.div
-                {...entrance(0.55)}
-                className="mt-7 flex items-center gap-2.5 border-t border-brand-accent/25 pt-5 text-sm font-semibold text-brand-muted lg:mt-10 lg:text-base"
-              >
-                <MapPin
-                  size={19}
-                  strokeWidth={1.8}
-                  aria-hidden="true"
-                  className="text-brand-accent"
-                />
-
-                <p>رام الله، فلسطين</p>
-              </motion.div>
             </div>
+
+            <motion.div
+              initial={
+                reducedMotion
+                  ? false
+                  : {
+                      opacity: 0,
+                      y: 40,
+                      scale: 0.98,
+                    }
+              }
+              animate={{
+                opacity: 1,
+                y: 0,
+                scale: 1,
+              }}
+              transition={{
+                duration: reducedMotion ? 0 : 1.15,
+                delay: reducedMotion ? 0 : 0.3,
+                ease: EASE,
+              }}
+              className="relative z-10 flex h-[clamp(290px,85vw,460px)] w-full items-end justify-center self-end sm:h-[500px] lg:h-[620px] lg:justify-center xl:h-[710px]"
+            >
+              <motion.img
+                src={DOCTOR_IMAGE}
+                alt="الدكتور رأفت ماجد"
+                fetchPriority="high"
+                draggable={false}
+                className="pointer-events-none relative z-10 block h-full w-full max-w-[95%] select-none object-contain object-bottom drop-shadow-[0_10px_30px_rgba(0,0,0,0.16)] sm:max-w-[85%] lg:max-w-full"
+              />
+            </motion.div>
           </div>
+        </div>
+
+        <div
+          aria-hidden="true"
+          className="relative h-3 w-full bg-brand-surface sm:h-4"
+        >
+          <div className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-brand-accent/60 to-transparent" />
         </div>
       </section>
 

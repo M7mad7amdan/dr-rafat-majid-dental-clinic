@@ -313,13 +313,13 @@ export default function Technology() {
   }}
   className="mb-10 text-center lg:mb-16"
 >
-  <p className="mb-4 text-sm font-bold text-brand-accent-dark sm:text-base">
+  <p className="mb-4 text-lg font-bold text-brand-accent-dark sm:text-xl">
     التكنولوجيا في عيادتنا
   </p>
 
   <h2
     id="technology-heading"
-    className="mx-auto max-w-[850px] text-[clamp(1.5rem,3.5vw,2.6rem)] font-bold leading-[1.65] text-brand-primary"
+    className="mx-auto max-w-[850px] text-[clamp(1.3rem,3vw,2.25rem)] font-bold leading-[1.65] text-brand-primary"
   >
     تقنيات حديثة تدعم دقّة التشخيص وجودة العناية
   </h2>
