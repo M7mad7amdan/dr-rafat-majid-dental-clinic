@@ -48,11 +48,10 @@ export default function Hero() {
             initial={
               reducedMotion
                 ? false
-                : { opacity: 0, scale: 1.045 }
+                : { opacity: 0 }
             }
             animate={{
               opacity: 1,
-              scale: 1,
             }}
             transition={{
               duration: reducedMotion ? 0 : 1.6,
@@ -60,17 +59,17 @@ export default function Hero() {
             }}
             fetchPriority="high"
             draggable={false}
-            className="pointer-events-none absolute inset-0 -z-30 h-full w-full select-none object-cover object-center"
+            className="pointer-events-none absolute inset-0 -z-30 h-full w-full select-none object-cover object-center brightness-[1.08] contrast-[1.03]"
           />
 
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 -z-20 bg-black/25"
+            className="pointer-events-none absolute inset-0 -z-20 bg-black/10"
           />
 
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(0,0,0,0.25)_0%,rgba(0,0,0,0.55)_50%,rgba(0,0,0,0.25)_100%)] lg:bg-[linear-gradient(270deg,rgba(0,0,0,0.65)_0%,rgba(0,0,0,0.48)_32%,rgba(0,0,0,0.16)_65%,rgba(0,0,0,0.03)_100%)]"
+            className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(0,0,0,0.15)_0%,rgba(0,0,0,0.40)_50%,rgba(0,0,0,0.15)_100%)] lg:bg-[linear-gradient(270deg,rgba(0,0,0,0.55)_0%,rgba(0,0,0,0.35)_32%,rgba(0,0,0,0.10)_65%,transparent_100%)]"
           />
 
           <div className="relative z-20 mx-auto w-full max-w-[1600px] px-6 py-16 sm:px-10 sm:py-20 lg:px-16 lg:py-24 xl:px-24">
