@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { Link, useParams, useLocation } from "react-router-dom";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpLeft, ArrowRight, CalendarDays, Check } from "lucide-react";
-import { services } from "../data/services";
+import { services, chooseServiceForBooking } from "../data/services";
 import { treatmentDetails } from "../data/treatmentDetails";
 
 const base = "https://dr-rafat-majid-dental-clinic.vercel.app";
@@ -37,6 +37,69 @@ function usePageMetadata(title, description, path, missing = false) {
   }, [title, description, path, missing]);
 }
 
+function ServicePrice({ service }) {
+  const hasPrice = Number.isFinite(service.price) && service.price >= 0;
+  return (
+    <div className="inline-flex items-center justify-center rounded-2xl border border-[#A37E63]/55 bg-[#A37E63]/10 px-7 py-4 text-center">
+      <p className="text-2xl font-bold text-[#0F2C48] sm:text-3xl">{hasPrice ? `${new Intl.NumberFormat("en-US").format(service.price)} شيكل` : "يحدد بعد الفحص"}</p>
+    </div>
+  );
+}
+
+export function BookingLink({ service, className = "", onBook }) {
+  return (
+    <Link to="/#contact" state={{ selectedDentalService: service.title }} onClick={() => { chooseServiceForBooking(service); onBook?.(); }} className={`inline-flex min-h-14 items-center justify-center gap-3 rounded-full bg-[#0F2C48] px-7 font-bold text-white transition-colors hover:bg-[#193B59] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#805B43] ${className}`}>
+      <CalendarDays size={20} aria-hidden="true" />
+      احجز الخدمة
+    </Link>
+  );
+}
+
+export function TreatmentSummary({ service, compact = false }) {
+  const steps = treatmentDetails[service.id] ?? [];
+  return (
+    <div className={compact ? "grid gap-8" : "mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.8fr_1.2fr]"}>
+      <div>
+        <h2 className={compact ? "mb-5 text-xl font-bold sm:text-2xl" : "mb-7 text-3xl font-bold"}>ما تتضمنه الخدمة</h2>
+        <ul className="space-y-4">
+          {service.benefits.map((benefit) => (
+            <li key={benefit} className="flex items-start gap-3 leading-8">
+              <div className="mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#A37E63]/15 text-[#805B43]"><Check size={17} aria-hidden="true" /></div>
+              <p>{benefit}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <h2 className={compact ? "mb-5 text-xl font-bold sm:text-2xl" : "mb-7 text-3xl font-bold"}>كيف تسير رحلة العلاج؟</h2>
+        <ol className="space-y-4">
+          {steps.map((step, index) => (
+            <li key={step} className="flex items-center gap-4 border-b border-[#A37E63]/30 pb-4">
+              <p className="text-xl font-semibold tabular-nums text-[#805B43]">{String(index + 1).padStart(2, "0")}</p>
+              <p className="leading-8">{step}</p>
+            </li>
+          ))}
+        </ol>
+        <p className="mt-5 text-xs leading-7 text-[#625E58] sm:text-sm">هذه مراحل عامة توضيحية؛ يحدد الطبيب الخطة الفعلية بعد الفحص، وقد تختلف المراحل والنتائج بحسب الحالة.</p>
+      </div>
+    </div>
+  );
+}
+
+export function TreatmentQuickDetails({ service }) {
+  return (
+    <div className="space-y-7">
+      <div className="text-center">
+        <p className="mb-2 text-sm font-semibold text-[#805B43]">{service.subtitle}</p>
+        <h2 id="service-dialog-title" className="mb-5 text-2xl font-bold leading-[1.6] sm:text-3xl">{service.title}</h2>
+        <ServicePrice service={service} />
+      </div>
+      <p className="text-sm leading-[2] text-[#625E58] sm:text-base">{service.description}</p>
+      <TreatmentSummary service={service} compact />
+    </div>
+  );
+}
+
 function ServicePhoto({ service, className = "" }) {
   return <img src={service.image} alt={`صورة توضيحية لخدمة ${service.title}`} className={className} loading="lazy" onError={(event) => { event.currentTarget.style.visibility = "hidden"; }} />;
 }
@@ -64,19 +127,15 @@ export function TreatmentDetail() {
   if (!service) return <section dir="rtl" className="min-h-[60vh] bg-[#F1EADA] p-12 text-[#0F2C48]"><h1 className="text-3xl font-bold">العلاج غير موجود</h1><Link className="mt-6 inline-block underline" to="/treatments">جميع العلاجات</Link></section>;
   const index = services.indexOf(service);
   const related = [services[(index+1)%services.length], services[(index+2)%services.length]];
-  function chooseService() {
-    try { sessionStorage.setItem("selectedDentalService", service.title); } catch (error) { console.warn("Session storage unavailable", error); }
-    window.dispatchEvent(new CustomEvent("dental-service-selected", { detail: service.title }));
-  }
   return <section dir="rtl" className="overflow-hidden bg-[#F1EADA] text-[#0F2C48]">
     <div className="mx-auto max-w-7xl px-5 pb-16 pt-10 sm:px-10 lg:px-14 lg:pt-16">
       <nav aria-label="مسار الصفحة" className="mb-10 flex flex-wrap items-center gap-3 text-sm text-[#805B43]"><Link to="/">الرئيسية</Link><p>/</p><Link to="/treatments">علاجاتنا</Link><p>/</p><p className="font-semibold text-[#0F2C48]">{service.title}</p></nav>
       <motion.div key={id} initial={reduced ? false : { opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: reduced ? 0 : 0.65 }} className="grid items-center gap-10 lg:grid-cols-2 lg:gap-20">
-        <div><p className="mb-5 font-semibold text-[#805B43]">{service.subtitle}</p><h1 className="text-[clamp(2.1rem,5vw,4.4rem)] font-bold leading-[1.4]">{service.title}</h1><div className="my-6 h-[3px] w-20 bg-[#A37E63]"/><p className="text-lg leading-[2] text-[#625E58]">{service.description}</p><Link to="/#contact" onClick={chooseService} className="mt-8 inline-flex min-h-14 items-center gap-3 rounded-full bg-[#0F2C48] px-8 font-bold text-white transition-colors hover:bg-[#193B59]"><CalendarDays size={20}/> احجز موعدك</Link></div>
+        <div><p className="mb-5 font-semibold text-[#805B43]">{service.subtitle}</p><h1 className="text-[clamp(2.1rem,5vw,4.4rem)] font-bold leading-[1.4]">{service.title}</h1><div className="my-6 h-[3px] w-20 bg-[#A37E63]"/><p className="text-lg leading-[2] text-[#625E58]">{service.description}</p><div className="mt-7"><ServicePrice service={service}/></div><BookingLink service={service} className="mt-7"/></div>
         <div className="relative mx-auto w-full max-w-xl"><div className="absolute -inset-2 rounded-t-[110px] rounded-b-[24px] border border-[#A37E63]/50" aria-hidden="true"/><div className="relative aspect-[5/4] overflow-hidden rounded-t-[100px] rounded-b-[20px] bg-[#DCD0BE]"><ServicePhoto service={service} className="h-full w-full object-cover"/><p className="absolute bottom-4 right-4 rounded-full bg-[#F1EADA] px-4 py-2 text-xs">صورة توضيحية وليست من حالات العيادة</p></div></div>
       </motion.div>
     </div>
-    <div className="border-y border-[#DCD0BE] bg-[#F1EADA] px-5 py-16 sm:px-10 lg:px-14"><div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.8fr_1.2fr]"><div><h2 className="mb-7 text-3xl font-bold">ما تتضمنه الخدمة</h2><ul className="space-y-5">{service.benefits.map((benefit) => <li key={benefit} className="flex items-start gap-3 text-lg"><Check className="mt-1 shrink-0 text-[#805B43]" size={20}/>{benefit}</li>)}</ul></div><div><h2 className="mb-7 text-3xl font-bold">كيف تسير رحلة العلاج؟</h2><ol className="space-y-5">{treatmentDetails[id].map((step,i) => <li key={step} className="flex items-center gap-4 border-b border-[#A37E63]/30 pb-5"><p className="text-2xl font-medium tabular-nums text-[#805B43]">{String(i+1).padStart(2,"0")}</p><p className="text-lg leading-8">{step}</p></li>)}</ol><p className="mt-5 text-sm leading-7 text-[#625E58]">هذه مراحل عامة توضيحية؛ يحدد الطبيب الخطة الفعلية بعد الفحص، وقد تختلف المراحل والنتائج بحسب الحالة.</p></div></div></div>
+    <div className="border-y border-[#DCD0BE] bg-[#F1EADA] px-5 py-16 sm:px-10 lg:px-14"><TreatmentSummary service={service}/><div className="mx-auto mt-10 max-w-7xl"><BookingLink service={service}/></div></div>
     <div className="mx-auto max-w-7xl px-5 py-16 sm:px-10 lg:px-14"><div className="mb-14 flex flex-wrap items-center justify-between gap-5 border-b border-[#DCD0BE] pb-8"><div><h2 className="text-3xl font-bold">حالات من عياداتنا</h2><p className="mt-3 text-[#625E58]">استكشف معرض الحالات العام. لم يتم ربط حالات محددة بهذا العلاج بعد.</p></div><Link to="/#results" className="inline-flex items-center gap-2 rounded-full border border-[#A37E63] px-6 py-3 font-bold">شاهد حالاتنا <ArrowUpLeft size={18}/></Link></div><h2 className="mb-8 text-3xl font-bold">استكشف علاجات أخرى</h2><TreatmentList items={related}/><Link to="/treatments" className="mt-9 inline-flex items-center gap-2 font-bold text-[#805B43]">جميع العلاجات <ArrowUpLeft size={18}/></Link></div>
   </section>;
 }

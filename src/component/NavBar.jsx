@@ -372,12 +372,12 @@ export default function Navbar() {
               className="flex min-w-0 items-center rounded-lg focus-visible:outline-2 focus-visible:outline-brand-accent"
               aria-label="عيادات د. رأفت ماجد - العودة للرئيسية"
             >
-         <motion.div
-  className="relative flex h-[76px] w-[clamp(140px,36vw,165px)] shrink-0 items-center justify-center sm:h-[98px] sm:w-[240px]"
+      <motion.div
+  className="relative flex h-[68px] w-[clamp(126px,31vw,148px)] shrink-0 items-center justify-center sm:h-[88px] sm:w-[220px]"
   whileHover={
     reducedMotion
       ? undefined
-      : { scale: 1.045 }
+      : { scale: 1.03 }
   }
   transition={{
     duration: reducedMotion ? 0 : 0.35,
@@ -389,7 +389,7 @@ export default function Navbar() {
     alt="Dr. Rafat Majid Dental & Aesthetic Clinic"
     fetchPriority="high"
     draggable={false}
-    className="pointer-events-none h-full w-full scale-[1.4] select-none object-contain sm:scale-[1.5]"
+    className="pointer-events-none h-full w-full scale-[1.22] select-none object-contain sm:scale-[1.28]"
   />
 </motion.div>
             </a>

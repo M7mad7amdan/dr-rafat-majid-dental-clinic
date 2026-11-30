@@ -1,6 +1,8 @@
 export const services = [
     {
         id: "decay",
+        price: 250,
+        priceApproved: false,
         title: "علاج تسوس الأسنان",
         subtitle: "العناية بالسن تبدأ من التشخيص",
         description: "يهدف علاج تسوس الأسنان إلى إزالة الأجزاء المتضررة ومعالجة التسوس وفق حالة السن، للمساعدة على الحفاظ على بنيته ووظيفته والحد من تطور المشكلة.",
@@ -15,6 +17,8 @@ export const services = [
     },
     {
         id: "nerve",
+        price: 650,
+        priceApproved: false,
         title: "علاج عصب الأسنان (البسيط والمتقدم)",
         subtitle: "عناية دقيقة من الداخل",
         description: "يشمل علاج عصب الأسنان في الحالات البسيطة والمتقدمة معالجة الالتهاب أو العدوى داخل السن وتنظيف قنوات الجذور وحشوها عند الحاجة، بهدف الحفاظ على السن الطبيعي قدر الإمكان.",
@@ -29,6 +33,8 @@ export const services = [
     },
     {
         id: "implant",
+        price: 2500,
+        priceApproved: false,
         title: "زراعة الأسنان",
         subtitle: "استعادة وظيفة الابتسامة",
         description: "تشمل زراعة الأسنان الحالات البسيطة والمتقدمة لتعويض الأسنان المفقودة والمساعدة على استعادة وظيفة المضغ والمظهر الطبيعي، بعد تقييم ملاءمة كل حالة للعلاج.",
@@ -43,6 +49,8 @@ export const services = [
     },
     {
         id: "crown",
+        price: 1000,
+        priceApproved: false,
         title: "فينيرز وتلبيس زركون",
         subtitle: "جمال التفاصيل وتناسق الأسنان",
         description: "تشمل هذه الخدمة الفينير والقشور الخزفية وتلبيسات الزركون لتحسين مظهر الأسنان أو ترميمها، حسب متطلبات الحالة وخطة العلاج.",
@@ -57,6 +65,8 @@ export const services = [
     },
     {
         id: "filling",
+        price: 300,
+        priceApproved: false,
         title: "الحشوات التجميلية والعلاجية",
         subtitle: "ترميم يحافظ على جمال السن",
         description: "تشمل الحشوات التجميلية والعلاجية معالجة الأجزاء المتضررة من الأسنان وترميمها، مع مراعاة اختيار المواد واللون المناسبين لكل حالة.",
@@ -71,6 +81,8 @@ export const services = [
     },
     {
         id: "gum",
+        price: 450,
+        priceApproved: false,
         title: "تجميل وعلاج اللثة",
         subtitle: "لثة صحية وابتسامة متوازنة",
         description: "تشمل العناية باللثة تقييم مشكلاتها وعلاجها، إلى جانب إجراءات تجميلية مناسبة لتحسين تناسق خط اللثة مع الأسنان عند الحاجة.",
@@ -85,6 +97,8 @@ export const services = [
     },
     {
         id: "braces",
+        price: 3500,
+        priceApproved: false,
         title: "تقويم الأسنان مع أخصائي",
         subtitle: "لابتسامة أكثر انتظامًا",
         description: "يُساعد تقويم الأسنان مع أخصائي على معالجة مشكلات الاصطفاف والإطباق، من خلال خطة علاجية تُحدد بعد الفحص والتقييم.",
@@ -99,6 +113,8 @@ export const services = [
     },
     {
         id: "whitening",
+        price: 750,
+        priceApproved: false,
         title: "تبييض الأسنان بالليزر",
         subtitle: "إشراقة طبيعية لابتسامتك",
         description: "يشمل تبييض الأسنان بالليزر وفق ملاءمة الحالة، بهدف تحسين لون الأسنان والتقليل من بعض التصبغات بعد تقييم صحة الأسنان واللثة.",
@@ -113,6 +129,8 @@ export const services = [
     },
     {
         id: "bone",
+        price: 1500,
+        priceApproved: false,
         title: "زراعة العظم (البسيطة والمتقدمة)",
         subtitle: "دعم العظم عند الحاجة للزراعة",
         description: "تشمل إجراءات زراعة العظم البسيطة والمتقدمة دعم أو تعويض العظم في المواضع التي تحتاج إلى ذلك، وفق الفحص والتصوير وخطة العلاج المناسبة لكل حالة.",
@@ -127,6 +145,8 @@ export const services = [
     },
     {
         id: "hollywood",
+        price: 4500,
+        priceApproved: false,
         title: "تجميل الأسنان (القشور الخزفية وابتسامة هوليود)",
         subtitle: "القشور الخزفية وتناسق الابتسامة",
         description: "يشمل تجميل الأسنان بالقشور الخزفية وخيارات ابتسامة هوليود دراسة شكل الأسنان وتناسقها مع الوجه، ثم اختيار الإجراءات المناسبة حسب احتياجات الحالة.",
@@ -141,6 +161,8 @@ export const services = [
     },
     {
         id: "rehabilitation",
+        price: 5000,
+        priceApproved: false,
         title: "إعادة تأهيل الفم والأسنان الشاملة",
         subtitle: "خطة متكاملة لصحة الفم ووظيفته",
         description: "تُعنى إعادة التأهيل الشاملة بتقييم حالة الفم والأسنان ووضع خطة علاجية متكاملة قد تجمع بين أكثر من إجراء ترميمي أو وظيفي وفق حاجة المريض.",
@@ -155,6 +177,8 @@ export const services = [
     },
     {
         id: "digital-smile",
+        price: 500,
+        priceApproved: false,
         title: "تصميم الابتسامة الرقمي (DSD)",
         subtitle: "تصوّر مدروس لشكل الابتسامة",
         description: "يساعد تصميم الابتسامة الرقمي (DSD) على دراسة تناسق الأسنان والابتسامة باستخدام أدوات تخطيط رقمية، ومناقشة التصور العلاجي قبل البدء بالإجراءات المناسبة.",
@@ -169,6 +193,8 @@ export const services = [
     },
     {
         id: "prosthetics",
+        price: 900,
+        priceApproved: false,
         title: "تركيبات وتلبيسات الأسنان",
         subtitle: "ترميم الأسنان واستعادة وظيفتها",
         description: "تُستخدم تركيبات وتلبيسات الأسنان لترميم الأسنان المتضررة أو تعويض ما يلزم وفق الحالة، مع الاهتمام بملاءمة التركيبة ووظيفتها ومظهرها الطبيعي.",
@@ -183,6 +209,8 @@ export const services = [
     },
     {
         id: "pediatric",
+        price: 200,
+        priceApproved: false,
         title: "علاجات الأطفال",
         subtitle: "عناية تناسب احتياجات الصغار",
         description: "تشمل علاجات الأطفال فحص صحة الفم والأسنان والتعامل مع المشكلات السنية المناسبة لأعمارهم، مع مراعاة توفير تجربة مريحة قدر الإمكان.",
@@ -196,3 +224,12 @@ export const services = [
         image: "https://images.pexels.com/photos/9951394/pexels-photo-9951394.jpeg?auto=compress&cs=tinysrgb&w=1100",
     },
 ];
+
+export function chooseServiceForBooking(service) {
+  try {
+    window.sessionStorage.setItem("selectedDentalService", service.title);
+  } catch (error) {
+    console.warn("Session storage unavailable", error);
+  }
+  window.dispatchEvent(new CustomEvent("dental-service-selected", { detail: service.title }));
+}

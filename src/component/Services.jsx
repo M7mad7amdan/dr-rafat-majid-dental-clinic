@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowLeft, ArrowRight, ArrowUpLeft, Check, RotateCcw, Sparkles } from "lucide-react";
-const TREATMENT_PAGES_READY = true;
+import { ArrowLeft, ArrowRight, ArrowUpLeft, Sparkles, X } from "lucide-react";
 import { Link } from "react-router-dom";
 import { services } from "../data/services";
+import { BookingLink, TreatmentQuickDetails } from "./TreatmentPages";
 
 function ToothIllustration({ mark, }) {
     const gradientId = useId().replace(/:/g, "");
@@ -153,90 +153,70 @@ function ServiceImage({ service }) {
       {!failed && (<img src={imageUrl} alt={`صورة فوتوغرافية توضيحية مرتبطة بخدمة ${service.title}، وليست من حالات العيادة`} loading="lazy" decoding="async" draggable={false} onLoad={() => setLoaded(true)} onError={() => setFailed(true)} className={`absolute inset-0 h-full w-full object-cover transition-[opacity,transform] duration-700 ${showImage ? "opacity-100" : "opacity-0"}`}/>)}
     </div>);
 }
-function FlipServiceCard({ service, index, flipped, onFlip, reducedMotion }) {
-    const backTitleId = `service-back-${service.id}`;
-    const chooseForBooking = () => {
-        try {
-            window.sessionStorage.setItem("selectedDentalService", service.title);
-        }
-        catch {
-            window.dispatchEvent(new CustomEvent("dental-service-selected", { detail: service.title }));
-            return;
-        }
-        window.dispatchEvent(new CustomEvent("dental-service-selected", { detail: service.title }));
-        window.dispatchEvent(new Event("hashchange"));
-    };
-    return (<motion.article className="relative h-[440px] w-[88%] shrink-0 snap-start sm:h-[470px] sm:w-[calc(50%_-_10px)] lg:h-[486px] lg:w-[calc(33.333333%_-_13.333333px)]" style={{ perspective: "1500px" }} whileHover={reducedMotion ? undefined : { y: -4 }} transition={{ duration: 0.3 }} aria-label={`خدمة ${service.title}`}>
-      <motion.div className="relative h-full w-full rounded-[28px]" initial={false} animate={{ rotateY: flipped ? 180 : 0 }} transition={reducedMotion ? { duration: 0 } : { type: "spring", stiffness: 155, damping: 22, mass: 0.85 }} style={{ transformStyle: "preserve-3d" }}>
-        <div className={`absolute inset-0 overflow-hidden rounded-[28px] border border-[#DCD0BE] bg-[#F1EADA] shadow-[0_18px_40px_rgba(15,44,72,0.11)] ${flipped ? "pointer-events-none" : ""}`} style={{ backfaceVisibility: "hidden", WebkitBackfaceVisibility: "hidden" }} aria-hidden={flipped}>
-          <ServiceImage service={service}/>
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#081D32] via-[#0F2C48]/45 to-transparent"/>
-          <div className="pointer-events-none absolute inset-x-5 top-5 flex items-center justify-between gap-3">
-            <p className="rounded-full border border-white/30 bg-white/15 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur-sm">
-              {String(index + 1).padStart(2, "0")}
-            </p>
-            <p className="rounded-full border border-white/25 bg-[#0F2C48]/45 px-3 py-1.5 text-[11px] font-semibold text-white backdrop-blur-sm">
-              صورة توضيحية
-            </p>
-          </div>
-          <div className="pointer-events-none absolute inset-x-6 bottom-8 text-right">
-            <p className="mb-2 text-[12px] font-medium text-[#F1EADA]">{service.subtitle}</p>
-            <h3 className="max-w-[94%] text-[23px] font-bold leading-[1.55] text-white sm:text-[25px]">
-              {service.title}
-            </h3>
-            <p className="mt-4 flex items-center gap-2 text-sm font-semibold text-[#F1EADA]">
-              <RotateCcw size={16} aria-hidden="true"/>
-              اضغط لتفاصيل الخدمة
-            </p>
-          </div>
-          <button type="button" onClick={onFlip} tabIndex={flipped ? -1 : 0} aria-label={`اقلب بطاقة ${service.title} لقراءة التفاصيل`} className="absolute inset-0 z-10 cursor-pointer rounded-[28px] focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-[#805B43]"/>
+function ServiceCard({ service, index, onOpen, reducedMotion }) {
+  return (
+    <motion.article className="relative h-[440px] w-[88%] shrink-0 snap-start sm:h-[470px] sm:w-[calc(50%_-_10px)] lg:h-[486px] lg:w-[calc(33.333333%_-_13.333333px)]" whileHover={reducedMotion ? undefined : { y: -4 }} transition={{ duration: 0.3 }} aria-label={`خدمة ${service.title}`}>
+      <div className="absolute inset-0 overflow-hidden rounded-[28px] border border-[#DCD0BE] bg-[#F1EADA] shadow-[0_18px_40px_rgba(15,44,72,0.11)]">
+        <ServiceImage service={service}/>
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#081D32] via-[#0F2C48]/45 to-transparent"/>
+        <div className="pointer-events-none absolute inset-x-5 top-5 flex items-center justify-between gap-3">
+          <p className="rounded-full border border-white/30 bg-white/15 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur-sm">{String(index + 1).padStart(2, "0")}</p>
+          <p className="rounded-full border border-white/25 bg-[#0F2C48]/45 px-3 py-1.5 text-[11px] font-semibold text-white backdrop-blur-sm">صورة توضيحية</p>
         </div>
+        <div className="pointer-events-none absolute inset-x-6 bottom-8 text-right">
+          <p className="mb-2 text-[12px] font-medium text-[#F1EADA]">{service.subtitle}</p>
+          <h3 className="max-w-[94%] text-[23px] font-bold leading-[1.55] text-white sm:text-[25px]">{service.title}</h3>
+          <p className="mt-4 flex items-center gap-2 text-sm font-semibold text-[#F1EADA]"><ArrowUpLeft size={18} aria-hidden="true"/> اضغط لتفاصيل الخدمة</p>
+        </div>
+        <button type="button" onClick={onOpen} aria-haspopup="dialog" aria-label={`عرض تفاصيل ${service.title}`} className="absolute inset-0 z-10 cursor-pointer rounded-[28px] focus-visible:outline-4 focus-visible:outline-offset-[-4px] focus-visible:outline-[#A37E63]"/>
+      </div>
+    </motion.article>
+  );
+}
 
-        <div className={`absolute inset-0 flex flex-col overflow-hidden rounded-[28px] border border-[#A37E63]/35 bg-[#0F2C48] text-white shadow-[0_20px_50px_rgba(15,44,72,0.18)] ${flipped ? "" : "pointer-events-none"}`} style={{ backfaceVisibility: "hidden", WebkitBackfaceVisibility: "hidden", transform: "rotateY(180deg)" }} aria-hidden={!flipped} aria-labelledby={backTitleId}>
-          <div className="flex shrink-0 items-center justify-between border-b border-white/15 px-5 py-4 sm:px-6">
-            <p className="text-xs font-semibold text-[#DCD0BE]">الخدمة {String(index + 1).padStart(2, "0")}</p>
-            <button type="button" onClick={onFlip} tabIndex={flipped ? 0 : -1} aria-label={`العودة إلى صورة ${service.title}`} className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/25 bg-white/10 text-white transition-colors hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
-              <RotateCcw size={17} aria-hidden="true"/>
-            </button>
-          </div>
-          <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-3 pt-5 [scrollbar-width:thin] sm:px-6">
-            <h3 id={backTitleId} className="text-xl font-bold leading-[1.55] text-white sm:text-[23px]">
-              {service.title}
-            </h3>
-            <p className="mt-3 text-[13px] leading-[1.85] text-[#F1EADA] sm:text-sm">
-              {service.description}
-            </p>
-            <div className="mt-5 border-t border-white/15 pt-4">
-              <p className="mb-3 text-xs font-bold text-[#DCD0BE]">ما تتضمنه الخدمة</p>
-              <div className="grid gap-2">
-                {service.benefits.map((benefit) => (<div key={benefit} className="flex items-start gap-2 text-[12px] leading-6 text-[#F1EADA] sm:text-[13px]">
-                    <Check className="mt-1 h-[15px] w-[15px] shrink-0 text-[#D7B99E]" aria-hidden="true"/>
-                    <p>{benefit}</p>
-                  </div>))}
-              </div>
-            </div>
-          </div>
-          <div className="shrink-0 space-y-2.5 border-t border-white/15 bg-[#0F2C48] px-5 py-4 sm:px-6">
-            <Link to={`/treatments/${service.id}`} aria-disabled={!TREATMENT_PAGES_READY} onClick={(event) => { if (!TREATMENT_PAGES_READY)
-        event.preventDefault(); }} tabIndex={flipped ? 0 : -1} className="group flex min-h-11 items-center justify-between gap-3 rounded-full border border-white/40 bg-white/10 px-5 text-sm font-bold text-white transition-colors hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
-              {TREATMENT_PAGES_READY ? "اقرأ تفاصيل العلاج كاملة" : "صفحة العلاج قريبًا"}
-              <ArrowUpLeft size={18} aria-hidden="true" className="transition-transform group-hover:-translate-x-1 group-hover:-translate-y-1"/>
-            </Link>
-            <a href="#contact" onClick={chooseForBooking} tabIndex={flipped ? 0 : -1} className="group flex min-h-11 items-center justify-between gap-3 rounded-full bg-white px-5 text-sm font-bold text-[#0F2C48] transition-colors hover:bg-[#F1EADA] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
-              استفسر عن الخدمة
-              <ArrowUpLeft size={18} aria-hidden="true" className="transition-transform group-hover:-translate-x-1 group-hover:-translate-y-1"/>
-            </a>
-          </div>
+function ServiceDialog({ service, onClose, reducedMotion }) {
+  const dialogRef = useRef(null);
+  const closeRef = useRef(null);
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    const previousOverflow = document.body.style.overflow;
+    const previousFocus = document.activeElement;
+    if (!dialog.open) dialog.showModal();
+    document.body.style.overflow = "hidden";
+    closeRef.current?.focus({ preventScroll: true });
+    return () => {
+      if (dialog.open) dialog.close();
+      document.body.style.overflow = previousOverflow;
+      if (previousFocus instanceof HTMLElement && previousFocus.isConnected) previousFocus.focus({ preventScroll: true });
+    };
+  }, []);
+
+  return (
+    <dialog ref={dialogRef} dir="rtl" aria-labelledby="service-dialog-title" onCancel={(event) => { event.preventDefault(); onClose(); }} onClick={(event) => { if (event.target === event.currentTarget) onClose(); }} className="fixed inset-0 m-auto max-h-[calc(100dvh-32px)] w-[calc(100%-24px)] max-w-[700px] overflow-hidden rounded-[28px] border border-[#A37E63]/50 bg-[#F1EADA] p-0 text-[#0F2C48] shadow-2xl backdrop:bg-[#0F2C48]/65 backdrop:backdrop-blur-sm sm:w-[calc(100%-48px)]">
+      <motion.div initial={reducedMotion ? false : { opacity: 0, y: 12, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: reducedMotion ? 0 : 0.3 }} className="flex max-h-[calc(100dvh-36px)] min-h-0 flex-col">
+        <div className="flex shrink-0 items-center justify-between border-b border-[#DCD0BE] px-5 py-3 sm:px-8">
+          <p className="text-sm font-semibold text-[#805B43]">تفاصيل الخدمة</p>
+          <button ref={closeRef} type="button" onClick={onClose} aria-label="إغلاق تفاصيل الخدمة" className="flex h-11 w-11 items-center justify-center rounded-full border border-[#A37E63]/40 bg-[#A37E63]/10 transition-colors hover:bg-[#0F2C48] hover:text-white focus-visible:outline-2 focus-visible:outline-[#805B43]"><X size={21}/></button>
+        </div>
+        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-6 sm:px-9 sm:py-8">
+          <TreatmentQuickDetails service={service}/>
+        </div>
+        <div className="grid shrink-0 gap-2 border-t border-[#DCD0BE] bg-[#F1EADA] px-5 pb-[max(16px,env(safe-area-inset-bottom))] pt-4 sm:grid-cols-2 sm:px-8">
+          <BookingLink service={service} onBook={onClose}/>
+          <Link to={`/treatments/${service.id}`} onClick={onClose} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-[#A37E63]/60 px-3 text-sm font-bold transition-colors hover:bg-[#A37E63]/10 focus-visible:outline-2 focus-visible:outline-[#805B43]">صفحة العلاج الكاملة <ArrowUpLeft size={17}/></Link>
         </div>
       </motion.div>
-    </motion.article>);
+    </dialog>
+  );
 }
+
 export default function Services() {
     const reducedMotion = Boolean(useReducedMotion());
     const railRef = useRef(null);
     const [activeIndex, setActiveIndex] = useState(0);
     const [perPage, setPerPage] = useState(1);
-    const [flippedId, setFlippedId] = useState(null);
+    const [selectedService, setSelectedService] = useState(null);
     const maxStart = Math.max(0, services.length - perPage);
     const visibleIndex = Math.min(activeIndex, maxStart);
     useEffect(() => {
@@ -258,17 +238,16 @@ export default function Services() {
         const railRect = rail.getBoundingClientRect();
         const cardRect = card.getBoundingClientRect();
         rail.scrollBy({
-            left: cardRect.right - railRect.right,
+            left: cardRect.right - railRect.right + 4,
             behavior: reducedMotion ? "auto" : "smooth",
         });
         setActiveIndex(bounded);
-        setFlippedId(null);
     }, [perPage, reducedMotion]);
     const syncActiveOnScroll = () => {
         const rail = railRef.current;
         if (!rail)
             return;
-        const rightEdge = rail.getBoundingClientRect().right;
+        const rightEdge = rail.getBoundingClientRect().right - 4;
         let closest = 0;
         let minDistance = Number.POSITIVE_INFINITY;
         Array.from(rail.children).forEach((child, index) => {
@@ -288,7 +267,7 @@ export default function Services() {
             كل ابتسامة تستحق عناية خاصة
           </h2>
           <p className="mx-auto mt-5 max-w-2xl text-sm leading-8 text-[#625E58] sm:text-base">
-            تعرّف على خدمات العيادة، وشاهد الصور المرتبطة بكل خدمة، ثم اقلب البطاقة لاستكشاف التفاصيل.
+            تعرّف على خدمات العيادة، وشاهد الصور المرتبطة بكل خدمة، ثم اضغط عليها لاستكشاف تفاصيل العلاج.
           </p>
         </motion.header>
 
@@ -298,20 +277,17 @@ export default function Services() {
             <p>{services.length} خدمة علاجية وتجميلية</p>
           </div>
           <div className="flex flex-wrap items-center gap-4">
-            <p className="text-xs font-medium text-[#625E58]">اضغط على الصورة لقلب البطاقة</p>
-            <Link to="/treatments" aria-disabled={!TREATMENT_PAGES_READY} onClick={(event) => { if (!TREATMENT_PAGES_READY)
-        event.preventDefault(); }} className="inline-flex items-center gap-2 rounded-full border border-[#DCD0BE] bg-white px-4 py-2.5 text-sm font-bold text-[#0F2C48] transition-colors hover:bg-[#F1EADA]">
+            <p className="text-xs font-medium text-[#625E58]">اضغط على الصورة لعرض التفاصيل</p>
+            <Link to="/treatments" className="inline-flex items-center gap-2 rounded-full border border-[#DCD0BE] bg-white px-4 py-2.5 text-sm font-bold text-[#0F2C48] transition-colors hover:bg-[#F1EADA]">
               جميع العلاجات
               <ArrowUpLeft size={16} aria-hidden="true"/>
             </Link>
           </div>
         </div>
 
-        <div ref={railRef} onScroll={syncActiveOnScroll} role="region" aria-label="معرض خدمات العيادة" className="mt-6 flex snap-x snap-mandatory gap-5 overflow-x-auto overscroll-x-contain px-1 pb-9 pt-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" style={{ scrollPaddingInline: "4px" }}>
-          {services.map((service, index) => (<FlipServiceCard key={service.id} service={service} index={index} flipped={flippedId === service.id} reducedMotion={reducedMotion} onFlip={() => setFlippedId((current) => current === service.id ? null : service.id)}/>))}
-        </div>
 
-        <div className="mt-2 flex flex-wrap items-center justify-between gap-4 border-t border-[#DCD0BE] pt-6">
+
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-[#DCD0BE] pt-4">
           <p dir="ltr" className="text-sm font-bold tabular-nums text-[#805B43]" aria-live="polite">
             {String(visibleIndex + 1).padStart(2, "0")}
             {perPage > 1 ? `–${String(Math.min(visibleIndex + perPage, services.length)).padStart(2, "0")}` : ""}
@@ -327,6 +303,10 @@ export default function Services() {
             </button>
           </div>
         </div>
+        <div ref={railRef} onScroll={syncActiveOnScroll} role="region" aria-label="معرض خدمات العيادة" className="mt-6 flex snap-x snap-mandatory gap-5 overflow-x-auto overscroll-x-contain px-1 pb-9 pt-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" style={{ scrollPaddingInline: "4px" }}>
+          {services.map((service, index) => (<ServiceCard key={service.id} service={service} index={index} reducedMotion={reducedMotion} onOpen={() => setSelectedService(service)}/>))}
+        </div>
       </div>
+      {selectedService && <ServiceDialog key={selectedService.id} service={selectedService} onClose={() => setSelectedService(null)} reducedMotion={reducedMotion}/>}
     </section>);
 }

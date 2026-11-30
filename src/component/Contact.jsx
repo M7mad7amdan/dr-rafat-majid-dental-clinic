@@ -2,6 +2,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { AnimatePresence, MotionConfig, motion, useReducedMotion } from 'framer-motion'
 import { Check, ChevronDown, MapPin, Phone } from 'lucide-react'
 import { FaWhatsapp } from 'react-icons/fa'
+import { useLocation } from 'react-router-dom'
+import { services as dentalServices } from '../data/services'
 
 const clinic = {
   name: 'عيادات د. رأفت ماجد لطب وتجميل وزراعة الأسنان',
@@ -14,7 +16,7 @@ const clinic = {
   mapLink: '',
 }
 
-const services = [
+const legacyServices = [
   'علاج تسوس الأسنان',
   'علاج عصب الأسنان',
   'زراعة الأسنان',
@@ -31,6 +33,8 @@ const services = [
   'علاجات الأطفال',
   'استشارة عامة',
 ]
+
+const services = [...dentalServices.map((service) => service.title), 'استشارة عامة']
 
 const steps = ['أرسل الطلب', 'نتواصل معك', 'نؤكد الموعد']
 
@@ -117,6 +121,8 @@ const matchService = (value) => {
   if (target.length < 3) return ''
   const exact = services.find((service) => normalizeArabic(service) === target)
   if (exact) return exact
+  const legacyIndex = legacyServices.findIndex((service) => normalizeArabic(service) === target)
+  if (legacyIndex >= 0) return services[legacyIndex] || ''
   return (
     services.find((service) => {
       const candidate = normalizeArabic(service)
@@ -223,6 +229,8 @@ const Frame = () => {
           y="0"
           width="100%"
           height="100%"
+          rx="18"
+          ry="18"
           stroke="#A37E63"
           strokeOpacity="0.55"
           strokeWidth="1"
@@ -258,7 +266,7 @@ const Field = ({ name, label, optional, error, hint, aside, className = '', chil
         {optional && <small className="text-xs text-[#DCD0BE]/70">اختياري</small>}
       </div>
 
-      <div className="relative border-b border-[#DCD0BE]/25">
+      <div className="relative mt-1.5 rounded-[18px] border border-[#DCD0BE]/25 px-4 sm:px-5">
         {children({ id: controlId, 'aria-invalid': Boolean(error), 'aria-describedby': messageId })}
         <motion.div
           aria-hidden="true"
@@ -266,11 +274,11 @@ const Field = ({ name, label, optional, error, hint, aside, className = '', chil
           animate={{ scaleX: focused || error ? 1 : 0 }}
           transition={{ duration: 0.5, ease }}
           style={{ originX: 1 }}
-          className={`absolute inset-x-0 -bottom-px h-0.5 ${error ? 'bg-[#F2A99B]' : 'bg-[#A37E63]'}`}
+          className={`pointer-events-none absolute inset-x-4 bottom-0 h-0.5 rounded-full ${error ? 'bg-[#F2A99B]' : 'bg-[#A37E63]'}`}
         />
       </div>
 
-      <div className="flex min-h-7 items-start justify-between gap-4 pt-2">
+      <div className="flex min-h-5 items-start justify-between gap-4 pt-1">
         <div className="min-w-0 flex-1">
           <AnimatePresence mode="wait" initial={false}>
             {error ? (
@@ -423,7 +431,7 @@ const ServiceSelect = ({ a11y, value, onChange, onTouch }) => {
           if (event.key === ' ') event.preventDefault()
         }}
         onBlur={close}
-        className="flex min-h-14 w-full items-center justify-between gap-4 py-3 text-start text-base outline-hidden sm:min-h-16 sm:text-lg"
+        className="flex min-h-12 w-full items-center justify-between gap-4 py-2 text-start text-base outline-hidden sm:min-h-14 sm:text-lg"
       >
         <b className={`font-normal leading-7 ${value ? 'text-[#F1EADA]' : 'text-[#DCD0BE]/60'}`}>
           {value || 'اختر الخدمة المطلوبة'}
@@ -450,7 +458,7 @@ const ServiceSelect = ({ a11y, value, onChange, onTouch }) => {
             animate={{ opacity: 1, clipPath: 'inset(0% 0% 0% 0%)' }}
             exit={{ opacity: 0, clipPath: hiddenClip, transition: { duration: reducedMotion ? 0 : 0.2, ease: 'easeIn' } }}
             transition={{ duration: reducedMotion ? 0 : 0.38, ease }}
-            className={`absolute inset-x-0 z-30 max-h-[min(19rem,50svh)] overflow-y-auto overscroll-contain border border-[#DCD0BE] bg-[#F1EADA] py-1 [scrollbar-color:#A37E63_transparent] [scrollbar-width:thin] ${
+            className={`absolute inset-x-0 z-30 max-h-[min(19rem,50svh)] overflow-y-auto overscroll-contain rounded-[18px] border border-[#DCD0BE] bg-[#F1EADA] py-1 [scrollbar-color:#A37E63_transparent] [scrollbar-width:thin] ${
               dropUp ? 'bottom-full mb-2' : 'top-full mt-2'
             }`}
           >
@@ -471,7 +479,7 @@ const ServiceSelect = ({ a11y, value, onChange, onTouch }) => {
                   }}
                   onClick={() => choose(service)}
                   className={`relative flex min-h-12 cursor-pointer items-center justify-between gap-3 px-5 py-3 text-base leading-6 transition-colors duration-150 motion-reduce:transition-none ${
-                    highlighted ? 'bg-[#F1EADA]' : ''
+                    highlighted ? 'bg-[#DCD0BE]' : ''
                   } ${selected ? 'font-semibold text-[#0F2C48]' : 'text-[#0F2C48]/85'} ${
                     isLast ? 'mt-1 border-t border-[#DCD0BE]' : ''
                   }`}
@@ -555,7 +563,7 @@ const MapFrame = () => {
     <div className="flex aspect-[4/3] w-full flex-col items-center justify-center gap-3 border border-dashed border-[#A37E63]/70 bg-[#F1EADA]/70 p-6 text-center sm:aspect-[16/9] lg:aspect-[4/3]">
       <i
         aria-hidden="true"
-        className="flex h-12 w-12 items-center justify-center border border-[#A37E63] bg-[#F1EADA] text-[#8A6449]"
+        className="flex h-12 w-12 items-center justify-center rounded-full border border-[#A37E63] bg-[#F1EADA] text-[#8A6449]"
       >
         <MapPin className="h-5 w-5" />
       </i>
@@ -610,7 +618,7 @@ const PreparedPanel = ({ prepared, headingRef, onEdit }) => (
         href={prepared.url}
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-flex h-14 items-center justify-center gap-3 bg-[#F1EADA] px-8 text-lg font-bold text-[#0F2C48] outline-hidden transition-colors duration-300 hover:bg-[#DCD0BE] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C8A387] motion-reduce:transition-none"
+        className="inline-flex h-14 items-center justify-center gap-3 rounded-full bg-[#F1EADA] px-8 text-lg font-bold text-[#0F2C48] outline-hidden transition-colors duration-300 hover:bg-[#DCD0BE] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C8A387] motion-reduce:transition-none"
       >
         <FaWhatsapp aria-hidden="true" className="h-5 w-5" />
         افتح واتساب
@@ -627,6 +635,7 @@ const PreparedPanel = ({ prepared, headingRef, onEdit }) => (
 )
 
 const Contact = () => {
+  const location = useLocation()
   const reducedMotion = useReducedMotion()
   const [values, setValues] = useState(initialValues)
   const [touched, setTouched] = useState({})
@@ -667,20 +676,25 @@ const Contact = () => {
 
   useEffect(() => {
     const applyService = (detail) => {
-      const matched = matchService(readStoredService() || extractServiceName(detail))
+      const matched = matchService(extractServiceName(detail) || readStoredService())
       if (!matched) return
+      try {
+        window.sessionStorage.removeItem('selectedDentalService')
+      } catch (error) {
+        console.warn('Session storage unavailable', error)
+      }
       setValues((current) => ({ ...current, service: matched }))
       setServiceFromSection(true)
       setPrepared(null)
     }
 
-    applyService()
+    applyService(location.state?.selectedDentalService)
 
     const handleServiceSelected = (event) => applyService(event.detail)
 
     window.addEventListener('dental-service-selected', handleServiceSelected, true)
     return () => window.removeEventListener('dental-service-selected', handleServiceSelected, true)
-  }, [])
+  }, [location.key, location.state])
 
 useEffect(() => {
   if (!focusTarget) return;
@@ -790,7 +804,7 @@ useEffect(() => {
 
           <div
             ref={sheetRef}
-            className="relative -mx-5 scroll-mt-24 bg-[#0F2C48] px-6 py-12 sm:mx-0 sm:px-10 sm:py-14 lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:row-start-1 xl:px-14 xl:py-16"
+            className="relative scroll-mt-24 rounded-[30px] bg-[#0F2C48] px-5 py-8 sm:rounded-[36px] sm:px-8 sm:py-10 lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:row-start-1 xl:px-12 xl:py-12"
           >
             <Frame />
 
@@ -852,7 +866,7 @@ useEffect(() => {
                       </ol>
                     </motion.header>
 
-                    <div className="mt-10 grid gap-x-10 gap-y-4 sm:grid-cols-2">
+                    <div className="mt-7 grid gap-x-8 gap-y-3 sm:grid-cols-2">
                       <Field name="name" label="الاسم الكامل" error={visibleError('name')}>
                         {(a11y) => (
                           <input
@@ -865,7 +879,7 @@ useEffect(() => {
                             value={values.name}
                             onChange={updateText('name')}
                             onBlur={() => touch('name')}
-                            className={`${controlBase} h-14 sm:h-16`}
+                            className={`${controlBase} h-12 sm:h-14`}
                           />
                         )}
                       </Field>
@@ -889,7 +903,7 @@ useEffect(() => {
                             value={values.phone}
                             onChange={updatePhone}
                             onBlur={() => touch('phone')}
-                            className={`${controlBase} h-14 text-right sm:h-16`}
+                            className={`${controlBase} h-12 text-right sm:h-14`}
                           />
                         )}
                       </Field>
@@ -928,7 +942,7 @@ useEffect(() => {
                             value={values.date}
                             onChange={updateText('date')}
                             onBlur={() => touch('date')}
-                            className={`${controlBase} h-14 min-w-0 [color-scheme:dark] sm:h-16 [&::-webkit-calendar-picker-indicator]:cursor-pointer [&::-webkit-calendar-picker-indicator]:opacity-70`}
+                            className={`${controlBase} h-12 min-w-0 [color-scheme:dark] sm:h-14 [&::-webkit-calendar-picker-indicator]:cursor-pointer [&::-webkit-calendar-picker-indicator]:opacity-70`}
                           />
                         )}
                       </Field>
@@ -948,11 +962,11 @@ useEffect(() => {
                         {(a11y) => (
                           <textarea
                             {...a11y}
-                            rows={3}
+                            rows={2}
                             maxLength={400}
                             value={values.notes}
                             onChange={updateText('notes')}
-                            className={`${controlBase} min-h-28 resize-none py-4 leading-8`}
+                            className={`${controlBase} min-h-20 resize-none py-2.5 leading-7`}
                           />
                         )}
                       </Field>
@@ -967,7 +981,7 @@ useEffect(() => {
                         whileTap="tap"
                         variants={{ rest: { scale: 1 }, hover: { scale: 1 }, tap: { scale: 0.985 } }}
                         transition={{ duration: 0.2, ease }}
-                        className="relative flex h-16 w-full items-center justify-between gap-8 overflow-hidden bg-[#F1EADA] ps-7 pe-3 text-xl font-bold text-[#0F2C48] outline-hidden focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C8A387] sm:w-auto sm:min-w-80 sm:gap-14"
+                        className="relative flex h-14 w-full items-center justify-between gap-8 overflow-hidden rounded-full bg-[#F1EADA] ps-7 pe-3 text-xl font-bold text-[#0F2C48] outline-hidden focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C8A387] sm:w-auto sm:min-w-80 sm:gap-14"
                         style={headingFont}
                       >
                         <motion.i
@@ -982,7 +996,7 @@ useEffect(() => {
                           aria-hidden="true"
                           variants={{ rest: { x: 0 }, hover: { x: -6 }, tap: { x: -10 } }}
                           transition={{ duration: 0.45, ease }}
-                          className="relative flex h-10 w-10 items-center justify-center bg-[#0F2C48] text-[#F1EADA]"
+                          className="relative flex h-10 w-10 items-center justify-center rounded-full bg-[#0F2C48] text-[#F1EADA]"
                         >
                           <FaWhatsapp className="h-5 w-5" />
                         </motion.i>

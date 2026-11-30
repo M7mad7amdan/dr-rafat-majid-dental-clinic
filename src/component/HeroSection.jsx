@@ -69,8 +69,7 @@ export default function Hero() {
             <div className="absolute inset-0 bg-gradient-to-t from-brand-surface/60 via-transparent to-transparent" />
           </div>
 
-          <div className="relative isolate h-[clamp(240px,65vw,450px)] w-full overflow-hidden bg-brand-surface lg:hidden">
-            <motion.img
+<div className="relative isolate h-[clamp(330px,88vw,560px)] w-full overflow-hidden bg-brand-surface lg:hidden">            <motion.img
               src={CLINIC_IMAGE}
               alt="عيادات الدكتور رأفت ماجد لطب وتجميل وزراعة الأسنان"
               initial={
@@ -93,8 +92,7 @@ export default function Hero() {
               viewBox="0 0 500 100"
               preserveAspectRatio="none"
               aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 bottom-[-1px] z-20 h-[45px] w-full sm:h-[65px]"
-            >
+className="pointer-events-none absolute inset-x-0 bottom-[-1px] z-20 h-[52px] w-full sm:h-[72px]"            >
               <path
                 d="M0 36 C145 95 325 85 500 8 L500 100 L0 100 Z"
                 fill="#F1EADA"

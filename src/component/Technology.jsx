@@ -303,28 +303,28 @@ export default function Technology() {
       />
 
       <div className="relative mx-auto max-w-7xl">
-    <motion.header
-  initial={
-    reduced
-      ? false
-      : { opacity: 0, y: 24 }
-  }
+<motion.header
+  initial={reduced ? false : { opacity: 0, y: 24 }}
   whileInView={{ opacity: 1, y: 0 }}
   viewport={{ once: true }}
   transition={{
     duration: reduced ? 0 : 0.7,
     ease: EASE,
   }}
-  className="mb-10 text-right lg:mb-16"
+  className="mb-10 text-center lg:mb-16"
 >
+  <p className="mb-4 text-sm font-bold text-brand-accent-dark sm:text-base">
+    التكنولوجيا في عيادتنا
+  </p>
+
   <h2
     id="technology-heading"
-    className="max-w-[900px] text-[clamp(1.8rem,5vw,3.6rem)] font-bold leading-[1.65] text-brand-primary"
+    className="mx-auto max-w-[850px] text-[clamp(1.5rem,3.5vw,2.6rem)] font-bold leading-[1.65] text-brand-primary"
   >
     تقنيات حديثة تدعم دقّة التشخيص وجودة العناية
   </h2>
 
-  <p className="mt-5 max-w-[850px] text-[clamp(1rem,2.5vw,1.5rem)] font-normal leading-[1.95] text-brand-muted">
+  <p className="mx-auto mt-4 max-w-[750px] text-[clamp(1rem,2.2vw,1.25rem)] font-normal leading-[1.95] text-brand-muted">
     نعتمد في عيادتنا على أجهزة متطورة تجعل علاجك أدق وأسرع وأكثر راحة.
   </p>
 </motion.header>
