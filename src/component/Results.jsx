@@ -81,7 +81,7 @@ function ResultDialog({
           >
             <motion.div
               aria-hidden="true"
-              className="absolute inset-0 bg-[#0E2B49]/75 backdrop-blur-[8px]"
+              className="absolute inset-0 bg-[#0F2C48]/75 backdrop-blur-[8px]"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
@@ -98,7 +98,7 @@ function ResultDialog({
               layoutId={`result-card-${selected.id}`}
               transition={transition}
               dir="rtl"
-              className="relative z-10 flex max-h-[92dvh] w-full max-w-[900px] flex-col overflow-y-auto rounded-[26px] border border-[#E2D5C3] bg-white shadow-[0_30px_100px_rgba(14,43,73,0.3)] sm:rounded-[32px]"
+              className="relative z-10 flex max-h-[92dvh] w-full max-w-[900px] flex-col overflow-y-auto rounded-[26px] border border-[#DCD0BE] bg-white shadow-[0_30px_100px_rgba(15,44,72,0.3)] sm:rounded-[32px]"
             >
               <motion.div
                 layoutId={`result-image-${selected.id}`}
@@ -116,7 +116,7 @@ function ResultDialog({
                 type="button"
                 onClick={onClose}
                 aria-label="إغلاق تفاصيل الحالة"
-                className="absolute left-4 top-4 z-20 flex h-11 w-11 items-center justify-center rounded-full border border-[#E2D5C3] bg-white/95 text-[#0E2B49] shadow-md transition-all duration-300 hover:rotate-90 hover:bg-[#F1EADA] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#805B43] sm:left-6 sm:top-6"
+                className="absolute left-4 top-4 z-20 flex h-11 w-11 items-center justify-center rounded-full border border-[#DCD0BE] bg-white/95 text-[#0F2C48] shadow-md transition-all duration-300 hover:rotate-90 hover:bg-[#F1EADA] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#805B43] sm:left-6 sm:top-6"
               >
                 <X size={21} aria-hidden="true" />
               </button>
@@ -125,7 +125,7 @@ function ResultDialog({
                 <motion.h3
                   id={`result-dialog-title-${selected.id}`}
                   layoutId={`result-title-${selected.id}`}
-                  className="text-[27px] font-bold leading-[1.5] text-[#0E2B49] sm:text-[37px]"
+                  className="text-[27px] font-bold leading-[1.5] text-[#0F2C48] sm:text-[37px]"
                 >
                   {selected.title}
                 </motion.h3>
@@ -150,7 +150,7 @@ function ResultDialog({
                     <button
                       type="button"
                       onClick={onClose}
-                      className="inline-flex items-center gap-2 rounded-full bg-[#0E2B49] px-6 py-3 text-[15px] font-semibold text-white transition-colors duration-300 hover:bg-[#805B43] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#805B43]"
+                      className="inline-flex items-center gap-2 rounded-full bg-[#0F2C48] px-6 py-3 text-[15px] font-semibold text-white transition-colors duration-300 hover:bg-[#805B43] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#805B43]"
                     >
                       العودة للنتائج
                       <ArrowUpLeft size={17} aria-hidden="true" />
@@ -273,7 +273,7 @@ export default function Results() {
       id="results"
       dir="rtl"
       aria-labelledby="patient-results-heading"
-      className="scroll-mt-28 overflow-hidden bg-[#FAF8F3] px-4 py-20 sm:px-8 md:py-28 lg:px-10"
+      className="scroll-mt-28 overflow-hidden bg-[#F1EADA] px-4 py-20 sm:px-8 md:py-28 lg:px-10"
       style={{ fontFamily: '"IBM Plex Sans Arabic", sans-serif' }}
     >
       <div className="mx-auto max-w-7xl">
@@ -294,7 +294,7 @@ export default function Results() {
 
           <h2
             id="patient-results-heading"
-            className="text-[36px] font-bold leading-[1.5] text-[#0E2B49] sm:text-[47px] lg:text-[56px]"
+            className="text-[36px] font-bold leading-[1.5] text-[#0F2C48] sm:text-[47px] lg:text-[56px]"
           >
             نتائج المرضى
           </h2>
@@ -331,7 +331,7 @@ export default function Results() {
                   onClick={(event) => openResult(result, event)}
                   aria-haspopup="dialog"
                   aria-label={`عرض تفاصيل ${result.title}`}
-                  className="group relative flex h-[390px] w-full flex-col overflow-hidden rounded-[26px] border border-[#E2D5C3] bg-white text-right shadow-[0_12px_36px_rgba(14,43,73,0.07)] outline-offset-4 transition-shadow duration-300 hover:shadow-[0_22px_55px_rgba(14,43,73,0.14)] focus-visible:outline-2 focus-visible:outline-[#805B43]"
+                  className="group relative flex h-[390px] w-full flex-col overflow-hidden rounded-[26px] border border-[#DCD0BE] bg-white text-right shadow-[0_12px_36px_rgba(15,44,72,0.07)] outline-offset-4 transition-shadow duration-300 hover:shadow-[0_22px_55px_rgba(15,44,72,0.14)] focus-visible:outline-2 focus-visible:outline-[#805B43]"
                   whileHover={reduceMotion ? undefined : { y: -6 }}
                   transition={transition}
                 >
@@ -350,12 +350,12 @@ export default function Results() {
 
                     <div
                       aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0E2B49]/10 via-transparent to-transparent"
+                      className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0F2C48]/10 via-transparent to-transparent"
                     />
 
                     <div
                       aria-hidden="true"
-                      className="absolute right-4 top-4 rounded-full border border-white/40 bg-[#0E2B49]/85 px-3 py-1.5 text-[12px] font-semibold text-white backdrop-blur-md"
+                      className="absolute right-4 top-4 rounded-full border border-white/40 bg-[#0F2C48]/85 px-3 py-1.5 text-[12px] font-semibold text-white backdrop-blur-md"
                     >
                       {result.number}
                     </div>
@@ -365,7 +365,7 @@ export default function Results() {
                     <div className="min-w-0 flex-1">
                       <motion.h3
                         layoutId={`result-title-${result.id}`}
-                        className="text-[19px] font-bold leading-[1.6] text-[#0E2B49] xl:text-[20px]"
+                        className="text-[19px] font-bold leading-[1.6] text-[#0F2C48] xl:text-[20px]"
                       >
                         {result.title}
                       </motion.h3>
@@ -376,7 +376,7 @@ export default function Results() {
 
                     <div
                       aria-hidden="true"
-                      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#0E2B49] text-white transition-all duration-300 group-hover:rotate-90 group-hover:bg-[#805B43]"
+                      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#0F2C48] text-white transition-all duration-300 group-hover:rotate-90 group-hover:bg-[#805B43]"
                     >
                       <Plus size={21} aria-hidden="true" />
                     </div>
@@ -405,7 +405,7 @@ export default function Results() {
                   <motion.div
                     animate={{
                       width: activeIndex === index ? 25 : 8,
-                      backgroundColor: activeIndex === index ? "#0E2B49" : "#E2D5C3",
+                      backgroundColor: activeIndex === index ? "#0F2C48" : "#DCD0BE",
                     }}
                     transition={{ duration: reduceMotion ? 0 : 0.25 }}
                     className="h-[8px] rounded-full"
@@ -427,7 +427,7 @@ export default function Results() {
               onClick={() => scrollToResult(activeIndex - 1)}
               disabled={activeIndex === 0}
               aria-label="النتيجة السابقة"
-              className="flex h-11 w-11 items-center justify-center rounded-full border border-[#E2D5C3] bg-white text-[#0E2B49] transition-colors hover:bg-[#F1EADA] disabled:cursor-not-allowed disabled:opacity-30 focus-visible:outline-2 focus-visible:outline-[#805B43]"
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-[#DCD0BE] bg-white text-[#0F2C48] transition-colors hover:bg-[#F1EADA] disabled:cursor-not-allowed disabled:opacity-30 focus-visible:outline-2 focus-visible:outline-[#805B43]"
             >
               <ChevronRight size={20} aria-hidden="true" />
             </button>
@@ -436,7 +436,7 @@ export default function Results() {
               onClick={() => scrollToResult(activeIndex + 1)}
               disabled={activeIndex === results.length - 1}
               aria-label="النتيجة التالية"
-              className="flex h-11 w-11 items-center justify-center rounded-full bg-[#0E2B49] text-white transition-colors hover:bg-[#805B43] disabled:cursor-not-allowed disabled:opacity-30 focus-visible:outline-2 focus-visible:outline-[#805B43]"
+              className="flex h-11 w-11 items-center justify-center rounded-full bg-[#0F2C48] text-white transition-colors hover:bg-[#805B43] disabled:cursor-not-allowed disabled:opacity-30 focus-visible:outline-2 focus-visible:outline-[#805B43]"
             >
               <ChevronLeft size={20} aria-hidden="true" />
             </button>

@@ -84,7 +84,7 @@ function ReviewPreviewCard() {
   return (
     <div
       aria-hidden="true"
-      className="relative flex h-full w-full flex-col items-center justify-center overflow-hidden rounded-[28px] border border-[#A37E63]/30 bg-[#244660] p-6 text-center text-white shadow-[0_30px_90px_-35px_rgba(14,43,73,0.55)] sm:rounded-[36px] md:rounded-[42px]"
+      className="relative flex h-full w-full flex-col items-center justify-center overflow-hidden rounded-[28px] border border-[#A37E63]/30 bg-[#193B59] p-6 text-center text-white shadow-[0_30px_90px_-35px_rgba(15,44,72,0.55)] sm:rounded-[36px] md:rounded-[42px]"
     >
       <div className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full border border-white/10" />
       <div className="pointer-events-none absolute -left-16 -bottom-28 h-60 w-60 rounded-full bg-[#A37E63]/15 blur-3xl" />
@@ -135,7 +135,7 @@ function ReviewFormCard() {
   }
 
   return (
-    <div className="relative h-full w-full overflow-hidden rounded-[28px] border border-[#E2D5C3]/50 bg-[#0E2B49] text-white shadow-[0_30px_90px_-35px_rgba(14,43,73,0.55)] sm:rounded-[36px] md:rounded-[42px]">
+    <div className="relative h-full w-full overflow-hidden rounded-[28px] border border-[#DCD0BE]/50 bg-[#0F2C48] text-white shadow-[0_30px_90px_-35px_rgba(15,44,72,0.55)] sm:rounded-[36px] md:rounded-[42px]">
       <div className="pointer-events-none absolute -left-24 -top-24 h-72 w-72 rounded-full border border-white/[0.07]" />
       <div className="pointer-events-none absolute -right-24 -bottom-36 h-80 w-80 rounded-full bg-[#A37E63]/15 blur-[65px]" />
 
@@ -180,7 +180,7 @@ function ReviewFormCard() {
           </div>
 
           <div className="shrink-0">
-            <label htmlFor="review-visitor-name" className="mb-1 block text-xs font-semibold text-[#FAF8F3] sm:text-sm">
+            <label htmlFor="review-visitor-name" className="mb-1 block text-xs font-semibold text-[#F1EADA] sm:text-sm">
               الاسم (اختياري)
             </label>
             <input
@@ -192,12 +192,12 @@ function ReviewFormCard() {
               value={name}
               onChange={(event) => setName(event.target.value)}
               placeholder="كيف تحب يظهر اسمك؟"
-              className="h-10 w-full rounded-xl border border-white/20 bg-white/95 px-3.5 text-sm font-medium text-[#0E2B49] outline-none placeholder:text-[#706C65] focus:border-[#D7B99E] focus:ring-2 focus:ring-[#D7B99E]/30 sm:h-11 sm:px-4"
+              className="h-10 w-full rounded-xl border border-white/20 bg-white/95 px-3.5 text-sm font-medium text-[#0F2C48] outline-none placeholder:text-[#706C65] focus:border-[#D7B99E] focus:ring-2 focus:ring-[#D7B99E]/30 sm:h-11 sm:px-4"
             />
           </div>
 
           <div className="shrink-0">
-            <label htmlFor="review-visitor-message" className="mb-1 block text-xs font-semibold text-[#FAF8F3] sm:text-sm">
+            <label htmlFor="review-visitor-message" className="mb-1 block text-xs font-semibold text-[#F1EADA] sm:text-sm">
               احكيلنا عن تجربتك *
             </label>
             <textarea
@@ -210,7 +210,7 @@ function ReviewFormCard() {
               value={review}
               onChange={(event) => { setReview(event.target.value); setError(""); }}
               placeholder="شو أكثر إشي عجبك؟ وكيف ممكن نكون أفضل؟"
-              className="min-h-[78px] w-full resize-none rounded-xl border border-white/20 bg-white/95 px-3.5 py-2.5 text-sm font-medium leading-6 text-[#0E2B49] outline-none placeholder:text-[#706C65] focus:border-[#D7B99E] focus:ring-2 focus:ring-[#D7B99E]/30 sm:min-h-[86px] sm:px-4"
+              className="min-h-[78px] w-full resize-none rounded-xl border border-white/20 bg-white/95 px-3.5 py-2.5 text-sm font-medium leading-6 text-[#0F2C48] outline-none placeholder:text-[#706C65] focus:border-[#D7B99E] focus:ring-2 focus:ring-[#D7B99E]/30 sm:min-h-[86px] sm:px-4"
             />
           </div>
 
@@ -229,13 +229,13 @@ function ReviewFormCard() {
           <motion.button
             type="submit"
             whileTap={reduced ? undefined : { scale: 0.985 }}
-            className="mt-auto flex min-h-11 w-full shrink-0 items-center justify-center gap-2 rounded-xl bg-white px-4 py-2 text-sm font-bold text-[#0E2B49] shadow-[0_10px_30px_rgba(0,0,0,0.12)] transition-colors hover:bg-[#F1EADA] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D7B99E] sm:min-h-12 sm:text-base"
+            className="mt-auto flex min-h-11 w-full shrink-0 items-center justify-center gap-2 rounded-xl bg-white px-4 py-2 text-sm font-bold text-[#0F2C48] shadow-[0_10px_30px_rgba(0,0,0,0.12)] transition-colors hover:bg-[#F1EADA] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D7B99E] sm:min-h-12 sm:text-base"
           >
             <Send size={17} aria-hidden="true" />
             إرسال الرأي عبر واتساب
             <ArrowUpLeft size={15} aria-hidden="true" />
           </motion.button>
-          <p className="shrink-0 text-center text-[10px] leading-4 text-[#E2D5C3] sm:text-[11px]">
+          <p className="shrink-0 text-center text-[10px] leading-4 text-[#DCD0BE] sm:text-[11px]">
             ستفتح رسالة واتساب جاهزة؛ يلزم الضغط على إرسال داخل واتساب. لا يُنشر رأيك تلقائيًا.
           </p>
         </form>
@@ -283,7 +283,7 @@ export default function Testimonials() {
       id="testimonials"
       dir="rtl"
       aria-labelledby="testimonials-heading"
-      className="relative scroll-mt-28 overflow-hidden bg-[#FAF8F3] px-4 py-16 text-[#0E2B49] sm:px-6 sm:py-20 md:py-28"
+      className="relative scroll-mt-28 overflow-hidden bg-[#F1EADA] px-4 py-16 text-[#0F2C48] sm:px-6 sm:py-20 md:py-28"
       style={{ fontFamily: '"Tajawal", "IBM Plex Sans Arabic", sans-serif' }}
     >
       <div className="pointer-events-none absolute -right-40 top-0 h-96 w-96 rounded-full bg-[#A37E63]/10 blur-[100px]" />
@@ -302,17 +302,17 @@ export default function Testimonials() {
             <p className="text-sm font-bold text-[#805B43] sm:text-base">تجارب مرضانا</p>
             <div className="h-px w-9 bg-[#A37E63]" aria-hidden="true" />
           </div>
-          <h2 id="testimonials-heading" className="text-[30px] font-extrabold leading-[1.4] text-[#0E2B49] sm:text-5xl lg:text-[60px]">
+          <h2 id="testimonials-heading" className="text-[30px] font-extrabold leading-[1.4] text-[#0F2C48] sm:text-5xl lg:text-[60px]">
             كلمات تعبّر عن الثقة
           </h2>
-          <p className="mx-auto mt-4 max-w-2xl text-base leading-8 text-[#52616C] sm:text-lg">
+          <p className="mx-auto mt-4 max-w-2xl text-base leading-8 text-[#625E58] sm:text-lg">
             كلمات شاركها مراجعو العيادة عن تجاربهم معنا.
           </p>
           <button
             type="button"
             onClick={() => goTo(FORM_INDEX)}
             disabled={isMoving || isForm}
-            className="mx-auto mt-5 inline-flex min-h-11 items-center gap-2 rounded-full border border-[#E2D5C3] bg-white px-5 text-sm font-bold text-[#805B43] shadow-[0_6px_20px_rgba(14,43,73,0.05)] transition-colors hover:bg-[#F1EADA] disabled:opacity-60"
+            className="mx-auto mt-5 inline-flex min-h-11 items-center gap-2 rounded-full border border-[#DCD0BE] bg-white px-5 text-sm font-bold text-[#805B43] shadow-[0_6px_20px_rgba(15,44,72,0.05)] transition-colors hover:bg-[#F1EADA] disabled:opacity-60"
           >
             <MessageSquarePlus size={17} aria-hidden="true" />
             اكتب تجربتك
@@ -399,7 +399,7 @@ export default function Testimonials() {
             onClick={() => move(-1)}
             disabled={isMoving}
             aria-label="الرأي السابق"
-            className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[#E2D5C3] bg-white text-[#0E2B49] transition-all duration-300 hover:border-[#0E2B49] hover:bg-[#0E2B49] hover:text-white disabled:cursor-wait disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A37E63]"
+            className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[#DCD0BE] bg-white text-[#0F2C48] transition-all duration-300 hover:border-[#0F2C48] hover:bg-[#0F2C48] hover:text-white disabled:cursor-wait disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A37E63]"
           >
             <ArrowRight size={21} aria-hidden="true" />
           </button>
@@ -419,7 +419,7 @@ export default function Testimonials() {
                   className="h-2 rounded-full"
                   animate={{
                     width: activeIndex === index ? 26 : 8,
-                    backgroundColor: activeIndex === index ? "#0E2B49" : "#D8C5AF",
+                    backgroundColor: activeIndex === index ? "#0F2C48" : "#D8C5AF",
                   }}
                   transition={{ duration: reduced ? 0 : 0.25 }}
                 />
@@ -432,7 +432,7 @@ export default function Testimonials() {
             onClick={() => move(1)}
             disabled={isMoving}
             aria-label="الرأي التالي"
-            className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#0E2B49] text-white transition-colors hover:bg-[#244660] disabled:cursor-wait disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A37E63]"
+            className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#0F2C48] text-white transition-colors hover:bg-[#193B59] disabled:cursor-wait disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A37E63]"
           >
             <ArrowLeft size={21} aria-hidden="true" />
           </button>

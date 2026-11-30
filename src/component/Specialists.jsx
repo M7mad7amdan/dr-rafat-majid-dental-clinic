@@ -55,9 +55,9 @@ function DoctorPortrait({ doctor, index, reduced }) {
         index % 3 === 1 ? "lg:mt-16" : ""
       }`}
     >
-      <div className="relative aspect-[4/5] overflow-hidden rounded-t-[2.5rem] rounded-b-[0.35rem] bg-[#E2D5C3] sm:rounded-t-[5rem]">
+      <div className="relative aspect-[4/5] overflow-hidden rounded-t-[2.5rem] rounded-b-[0.35rem] bg-[#DCD0BE] sm:rounded-t-[5rem]">
         {failed ? (
-          <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 text-[#0E2B49]">
+          <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 text-[#0F2C48]">
             <UserRound
               size={42}
               strokeWidth={1}
@@ -86,37 +86,37 @@ function DoctorPortrait({ doctor, index, reduced }) {
 
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[#0E2B49]/15 to-transparent"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[#0F2C48]/15 to-transparent"
         />
       </div>
 
       <div className="pt-4 sm:pt-7">
         <div className="flex items-start justify-between gap-2">
-          <h3 className="text-base font-bold leading-relaxed text-[#0E2B49] sm:text-2xl lg:text-[28px]">
+          <h3 className="text-base font-bold leading-relaxed text-[#0F2C48] sm:text-2xl lg:text-[28px]">
             {doctor.name}
           </h3>
 
           <p
             aria-hidden="true"
             dir="ltr"
-            className="hidden pt-1 text-sm font-medium tabular-nums text-[#89634A] sm:block"
+            className="hidden pt-1 text-sm font-medium tabular-nums text-[#805B43] sm:block"
           >
             {String(index + 1).padStart(2, "0")}
           </p>
         </div>
 
-        <p className="mt-1 text-[13px] font-semibold leading-6 text-[#89634A] sm:text-lg sm:leading-7">
+        <p className="mt-1 text-[13px] font-semibold leading-6 text-[#805B43] sm:text-lg sm:leading-7">
           {doctor.specialty}
         </p>
 
         <div
           aria-hidden="true"
-          className="relative my-3 h-px overflow-hidden bg-[#E2D5C3] sm:my-4"
+          className="relative my-3 h-px overflow-hidden bg-[#DCD0BE] sm:my-4"
         >
           <div className="absolute inset-y-0 right-0 w-10 bg-[#A37E63] motion-safe:transition-all motion-safe:duration-500 group-hover:w-full" />
         </div>
 
-        <p className="text-xs leading-6 text-[#52616C] sm:text-base sm:leading-7">
+        <p className="text-xs leading-6 text-[#625E58] sm:text-base sm:leading-7">
           {doctor.experience}
         </p>
       </div>
@@ -181,7 +181,7 @@ export default function Specialists() {
       id="specialists"
       dir="rtl"
       aria-labelledby="specialists-heading"
-      className="relative isolate scroll-mt-28 overflow-hidden border-y border-[#E2D5C3] bg-[#FAF8F3] px-4 py-14 text-[#0E2B49] sm:px-10 sm:py-24 lg:px-16 lg:py-28"
+      className="relative isolate scroll-mt-28 overflow-hidden border-y border-[#DCD0BE] bg-[#F1EADA] px-4 py-14 text-[#0F2C48] sm:px-10 sm:py-24 lg:px-16 lg:py-28"
     >
       <div
         aria-hidden="true"
@@ -199,7 +199,7 @@ export default function Specialists() {
             duration: reduced ? 0 : 0.8,
             ease: EASE,
           }}
-          className="mb-8 grid items-end gap-5 border-b border-[#E2D5C3] pb-7 sm:mb-14 lg:grid-cols-[1.2fr_0.8fr] lg:gap-16"
+          className="mb-8 grid items-end gap-5 border-b border-[#DCD0BE] pb-7 sm:mb-14 lg:grid-cols-[1.2fr_0.8fr] lg:gap-16"
         >
           <div>
             <div className="mb-4 flex items-center gap-3">
@@ -208,7 +208,7 @@ export default function Specialists() {
                 className="h-px w-10 bg-[#A37E63]"
               />
 
-              <p className="text-sm font-semibold text-[#89634A] sm:text-base">
+              <p className="text-sm font-semibold text-[#805B43] sm:text-base">
                 تعرّف على فريقنا
               </p>
             </div>
@@ -221,7 +221,7 @@ export default function Specialists() {
             </h2>
           </div>
 
-          <p className="max-w-lg text-sm leading-7 text-[#52616C] sm:text-lg sm:leading-8">
+          <p className="max-w-lg text-sm leading-7 text-[#625E58] sm:text-lg sm:leading-8">
             تعرّف على فريق الأطباء والأخصائيين في
             عياداتنا، واكتشف اختصاص كل طبيب وخبرته
             المهنية.
@@ -258,7 +258,7 @@ export default function Specialists() {
               onClick={() => scrollToIndex(activeIndex + 1)}
               disabled={activeIndex >= maxIndex}
               aria-label="الطبيب التالي"
-              className="flex h-11 w-11 items-center justify-center rounded-full border border-[#A37E63]/50 bg-[#FAF8F3] text-[#0E2B49] transition-colors hover:bg-[#0E2B49] hover:text-white disabled:cursor-not-allowed disabled:opacity-30"
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-[#A37E63]/50 bg-[#F1EADA] text-[#0F2C48] transition-colors hover:bg-[#0F2C48] hover:text-white disabled:cursor-not-allowed disabled:opacity-30"
             >
               <ArrowLeft size={19} strokeWidth={1.7} />
             </motion.button>
@@ -286,7 +286,7 @@ export default function Specialists() {
                         backgroundColor:
                           activeIndex === index
                             ? "#A37E63"
-                            : "#E2D5C3",
+                            : "#DCD0BE",
                       }}
                       transition={{
                         duration: reduced ? 0 : 0.3,
@@ -304,7 +304,7 @@ export default function Specialists() {
               onClick={() => scrollToIndex(activeIndex - 1)}
               disabled={activeIndex === 0}
               aria-label="الطبيب السابق"
-              className="flex h-11 w-11 items-center justify-center rounded-full border border-[#A37E63]/50 bg-[#FAF8F3] text-[#0E2B49] transition-colors hover:bg-[#0E2B49] hover:text-white disabled:cursor-not-allowed disabled:opacity-30"
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-[#A37E63]/50 bg-[#F1EADA] text-[#0F2C48] transition-colors hover:bg-[#0F2C48] hover:text-white disabled:cursor-not-allowed disabled:opacity-30"
             >
               <ArrowRight size={19} strokeWidth={1.7} />
             </motion.button>

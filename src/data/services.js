@@ -66,7 +66,7 @@ export const services = [
             "تحسين الشكل والوظيفة",
         ],
         mark: "filling",
-        accent: "#E2D5C3",
+        accent: "#DCD0BE",
         image: "https://images.pexels.com/photos/31786503/pexels-photo-31786503.jpeg?auto=compress&cs=tinysrgb&w=1100",
     },
     {
@@ -178,7 +178,7 @@ export const services = [
             "الاهتمام بالتناسق والمظهر",
         ],
         mark: "prosthetics",
-        accent: "#E2D5C3",
+        accent: "#DCD0BE",
         image: "https://images.pexels.com/photos/6502631/pexels-photo-6502631.jpeg?auto=compress&cs=tinysrgb&w=1100",
     },
     {

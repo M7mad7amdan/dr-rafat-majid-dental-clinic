@@ -90,7 +90,7 @@ function CertificateGallery({ dialogRef, index, setIndex, reduced, galleryOpen }
           move(event.key === "ArrowLeft" ? 1 : -1);
         }
       }}
-      className="fixed inset-0 m-auto max-h-[92dvh] w-[calc(100%_-_24px)] max-w-[1050px] overflow-y-auto rounded-[24px] border border-brand-border bg-brand-surface p-0 text-brand-primary shadow-2xl backdrop:bg-[#0E2B49]/80 backdrop:backdrop-blur-sm sm:rounded-[32px]"
+      className="fixed inset-0 m-auto max-h-[92dvh] w-[calc(100%_-_24px)] max-w-[1050px] overflow-y-auto rounded-[24px] border border-brand-border bg-brand-surface p-0 text-brand-primary shadow-2xl backdrop:bg-[#0F2C48]/80 backdrop:backdrop-blur-sm sm:rounded-[32px]"
     >
       <motion.div initial={false} animate={reduced || galleryOpen ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }} transition={{ duration: reduced ? 0 : 0.35, ease }} className="p-4 sm:p-8">
         <div className="mb-5 flex items-start justify-between gap-4 border-b border-brand-border pb-5">

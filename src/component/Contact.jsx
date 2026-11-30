@@ -62,7 +62,7 @@ const grow = {
 }
 
 const controlBase =
-  'block w-full bg-transparent text-base text-[#FAF8F3] outline-hidden placeholder:text-[#E2D5C3]/60 sm:text-lg autofill:shadow-[inset_0_0_0_1000px_#0E2B49] autofill:[-webkit-text-fill-color:#FAF8F3]'
+  'block w-full bg-transparent text-base text-[#F1EADA] outline-hidden placeholder:text-[#DCD0BE]/60 sm:text-lg autofill:shadow-[inset_0_0_0_1000px_#0F2C48] autofill:[-webkit-text-fill-color:#F1EADA]'
 
 const dateFormatter = new Intl.DateTimeFormat('ar-PS-u-nu-latn', {
   weekday: 'long',
@@ -251,14 +251,14 @@ const Field = ({ name, label, optional, error, hint, aside, className = '', chil
       <div className="flex items-baseline gap-3">
         <label
           htmlFor={controlId}
-          className="text-sm font-medium text-[#E2D5C3] transition-colors duration-300 group-focus-within:text-[#FAF8F3] motion-reduce:transition-none sm:text-base"
+          className="text-sm font-medium text-[#DCD0BE] transition-colors duration-300 group-focus-within:text-[#F1EADA] motion-reduce:transition-none sm:text-base"
         >
           {label}
         </label>
-        {optional && <small className="text-xs text-[#E2D5C3]/70">اختياري</small>}
+        {optional && <small className="text-xs text-[#DCD0BE]/70">اختياري</small>}
       </div>
 
-      <div className="relative border-b border-[#E2D5C3]/25">
+      <div className="relative border-b border-[#DCD0BE]/25">
         {children({ id: controlId, 'aria-invalid': Boolean(error), 'aria-describedby': messageId })}
         <motion.div
           aria-hidden="true"
@@ -294,7 +294,7 @@ const Field = ({ name, label, optional, error, hint, aside, className = '', chil
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.25 }}
-                className="text-sm leading-6 text-[#E2D5C3]/70"
+                className="text-sm leading-6 text-[#DCD0BE]/70"
               >
                 {hint}
               </motion.p>
@@ -425,7 +425,7 @@ const ServiceSelect = ({ a11y, value, onChange, onTouch }) => {
         onBlur={close}
         className="flex min-h-14 w-full items-center justify-between gap-4 py-3 text-start text-base outline-hidden sm:min-h-16 sm:text-lg"
       >
-        <b className={`font-normal leading-7 ${value ? 'text-[#FAF8F3]' : 'text-[#E2D5C3]/60'}`}>
+        <b className={`font-normal leading-7 ${value ? 'text-[#F1EADA]' : 'text-[#DCD0BE]/60'}`}>
           {value || 'اختر الخدمة المطلوبة'}
         </b>
         <motion.i
@@ -450,7 +450,7 @@ const ServiceSelect = ({ a11y, value, onChange, onTouch }) => {
             animate={{ opacity: 1, clipPath: 'inset(0% 0% 0% 0%)' }}
             exit={{ opacity: 0, clipPath: hiddenClip, transition: { duration: reducedMotion ? 0 : 0.2, ease: 'easeIn' } }}
             transition={{ duration: reducedMotion ? 0 : 0.38, ease }}
-            className={`absolute inset-x-0 z-30 max-h-[min(19rem,50svh)] overflow-y-auto overscroll-contain border border-[#E2D5C3] bg-[#FAF8F3] py-1 [scrollbar-color:#A37E63_transparent] [scrollbar-width:thin] ${
+            className={`absolute inset-x-0 z-30 max-h-[min(19rem,50svh)] overflow-y-auto overscroll-contain border border-[#DCD0BE] bg-[#F1EADA] py-1 [scrollbar-color:#A37E63_transparent] [scrollbar-width:thin] ${
               dropUp ? 'bottom-full mb-2' : 'top-full mt-2'
             }`}
           >
@@ -472,8 +472,8 @@ const ServiceSelect = ({ a11y, value, onChange, onTouch }) => {
                   onClick={() => choose(service)}
                   className={`relative flex min-h-12 cursor-pointer items-center justify-between gap-3 px-5 py-3 text-base leading-6 transition-colors duration-150 motion-reduce:transition-none ${
                     highlighted ? 'bg-[#F1EADA]' : ''
-                  } ${selected ? 'font-semibold text-[#0E2B49]' : 'text-[#0E2B49]/85'} ${
-                    isLast ? 'mt-1 border-t border-[#E2D5C3]' : ''
+                  } ${selected ? 'font-semibold text-[#0F2C48]' : 'text-[#0F2C48]/85'} ${
+                    isLast ? 'mt-1 border-t border-[#DCD0BE]' : ''
                   }`}
                 >
                   {selected && <i aria-hidden="true" className="absolute inset-y-2 start-0 w-0.5 bg-[#A37E63]" />}
@@ -494,22 +494,27 @@ const ContactLine = ({ href, label, value, ltr, icon: Icon, external }) => (
     variants={rise}
     href={href}
     {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-    className="group relative flex items-center gap-4 border-t border-[#E2D5C3] py-5 outline-hidden focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0E2B49] sm:py-6"
+    className="group relative flex items-center gap-4 border-t border-[#DCD0BE] py-5 outline-hidden focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0F2C48] sm:py-6"
   >
     <i
       aria-hidden="true"
-      className="absolute inset-y-0 -inset-x-4 origin-right scale-x-0 bg-[#F1EADA] transition-transform duration-500 ease-out group-hover:scale-x-100 group-focus-visible:scale-x-100 motion-reduce:transition-none"
+      className="absolute inset-y-0 -inset-x-4 origin-right scale-x-0 bg-[#A37E63]/5 transition-transform duration-500 ease-out group-hover:scale-x-100 group-focus-visible:scale-x-100 motion-reduce:transition-none"
     />
+
     <i
       aria-hidden="true"
-      className="relative flex h-12 w-12 shrink-0 items-center justify-center border border-[#0E2B49]/20 text-[#0E2B49] transition-colors duration-500 group-hover:bg-[#0E2B49] group-hover:text-[#FAF8F3] group-focus-visible:bg-[#0E2B49] group-focus-visible:text-[#FAF8F3] motion-reduce:transition-none"
+      className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[#A37E63]/45 text-[#0F2C48] transition-all duration-500 group-hover:scale-105 group-hover:border-[#0F2C48] group-hover:bg-[#0F2C48] group-hover:text-[#F1EADA] group-focus-visible:bg-[#0F2C48] group-focus-visible:text-[#F1EADA] motion-reduce:transition-none sm:h-14 sm:w-14"
     >
-      <Icon className="h-5 w-5" />
+      <Icon className="h-5 w-5 sm:h-6 sm:w-6" />
     </i>
+
     <div className="relative min-w-0 flex-1">
-      <p className="text-sm font-medium text-[#8A6449]">{label}</p>
+      <p className="text-sm font-medium text-[#805B43]">
+        {label}
+      </p>
+
       <p
-        className="mt-1 whitespace-nowrap text-xl font-bold text-[#0E2B49] sm:text-2xl xl:text-[1.7rem]"
+        className="mt-1 whitespace-nowrap text-xl font-bold text-[#0F2C48] sm:text-2xl xl:text-[1.7rem]"
         style={headingFont}
       >
         {ltr ? <bdi dir="ltr">{value}</bdi> : value}
@@ -522,7 +527,7 @@ const MapFrame = () => {
   if (clinic.mapEmbedUrl) {
     return (
       <div>
-        <div className="aspect-[4/3] w-full border border-[#E2D5C3] bg-[#F1EADA] sm:aspect-[16/9] lg:aspect-[4/3]">
+        <div className="aspect-[4/3] w-full border border-[#DCD0BE] bg-[#F1EADA] sm:aspect-[16/9] lg:aspect-[4/3]">
           <iframe
             title="موقع العيادة على خرائط جوجل"
             src={clinic.mapEmbedUrl}
@@ -537,7 +542,7 @@ const MapFrame = () => {
             href={clinic.mapLink}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-4 inline-block text-sm font-medium text-[#0E2B49] underline decoration-[#A37E63] decoration-2 underline-offset-8 outline-hidden focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0E2B49]"
+            className="mt-4 inline-block text-sm font-medium text-[#0F2C48] underline decoration-[#A37E63] decoration-2 underline-offset-8 outline-hidden focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0F2C48]"
           >
             افتح الموقع في خرائط جوجل
           </a>
@@ -550,14 +555,14 @@ const MapFrame = () => {
     <div className="flex aspect-[4/3] w-full flex-col items-center justify-center gap-3 border border-dashed border-[#A37E63]/70 bg-[#F1EADA]/70 p-6 text-center sm:aspect-[16/9] lg:aspect-[4/3]">
       <i
         aria-hidden="true"
-        className="flex h-12 w-12 items-center justify-center border border-[#A37E63] bg-[#FAF8F3] text-[#8A6449]"
+        className="flex h-12 w-12 items-center justify-center border border-[#A37E63] bg-[#F1EADA] text-[#8A6449]"
       >
         <MapPin className="h-5 w-5" />
       </i>
-      <p className="text-base font-bold text-[#0E2B49]" style={headingFont}>
+      <p className="text-base font-bold text-[#0F2C48]" style={headingFont}>
         موقع العيادة على الخريطة
       </p>
-      <p className="max-w-xs text-sm leading-6 text-[#0E2B49]/70">
+      <p className="max-w-xs text-sm leading-6 text-[#0F2C48]/70">
         مساحة مخصصة لخريطة جوجل، سيظهر الموقع الدقيق هنا فور إضافته.
       </p>
     </div>
@@ -570,30 +575,30 @@ const PreparedPanel = ({ prepared, headingRef, onEdit }) => (
       <h3
         ref={headingRef}
         tabIndex={-1}
-        className="text-3xl font-bold leading-tight text-[#FAF8F3] outline-hidden sm:text-4xl"
+        className="text-3xl font-bold leading-tight text-[#F1EADA] outline-hidden sm:text-4xl"
         style={headingFont}
       >
         رسالتك جاهزة للإرسال
       </h3>
-      <p className="mt-3 leading-8 text-[#E2D5C3]/85">
+      <p className="mt-3 leading-8 text-[#DCD0BE]/85">
         جهّزنا لك رسالة مكتوبة مسبقًا على واتساب. إن لم يفتح التطبيق تلقائيًا، استخدم الزر أدناه، ثم اضغط إرسال داخل
         واتساب ليصل طلبك إلى العيادة.
       </p>
     </motion.div>
 
     <motion.div variants={rise} className="mt-8 border border-[#A37E63]/70 p-5">
-      <p className="font-semibold text-[#FAF8F3]">طلبك لم يُؤكَّد بعد</p>
-      <p className="mt-2 text-sm leading-7 text-[#E2D5C3]/85">
+      <p className="font-semibold text-[#F1EADA]">طلبك لم يُؤكَّد بعد</p>
+      <p className="mt-2 text-sm leading-7 text-[#DCD0BE]/85">
         هذا طلب موعد وليس موعدًا مؤكدًا. يصبح موعدك مؤكدًا فقط بعد أن يردّ عليك فريق العيادة ويتفق معك على الوقت
         المناسب.
       </p>
     </motion.div>
 
-    <motion.dl variants={rise} className="mt-8 divide-y divide-[#E2D5C3]/15 border-y border-[#E2D5C3]/15">
+    <motion.dl variants={rise} className="mt-8 divide-y divide-[#DCD0BE]/15 border-y border-[#DCD0BE]/15">
       {prepared.summary.map((item) => (
         <div key={item.label} className="grid gap-1 py-4 sm:grid-cols-[9rem_1fr] sm:gap-6">
-          <dt className="text-sm text-[#E2D5C3]/70">{item.label}</dt>
-          <dd className="break-words font-medium leading-7 text-[#FAF8F3]">
+          <dt className="text-sm text-[#DCD0BE]/70">{item.label}</dt>
+          <dd className="break-words font-medium leading-7 text-[#F1EADA]">
             {item.ltr ? <bdi dir="ltr">{item.value}</bdi> : item.value}
           </dd>
         </div>
@@ -605,7 +610,7 @@ const PreparedPanel = ({ prepared, headingRef, onEdit }) => (
         href={prepared.url}
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-flex h-14 items-center justify-center gap-3 bg-[#FAF8F3] px-8 text-lg font-bold text-[#0E2B49] outline-hidden transition-colors duration-300 hover:bg-[#E2D5C3] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C8A387] motion-reduce:transition-none"
+        className="inline-flex h-14 items-center justify-center gap-3 bg-[#F1EADA] px-8 text-lg font-bold text-[#0F2C48] outline-hidden transition-colors duration-300 hover:bg-[#DCD0BE] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C8A387] motion-reduce:transition-none"
       >
         <FaWhatsapp aria-hidden="true" className="h-5 w-5" />
         افتح واتساب
@@ -613,7 +618,7 @@ const PreparedPanel = ({ prepared, headingRef, onEdit }) => (
       <button
         type="button"
         onClick={onEdit}
-        className="min-h-12 text-start font-medium text-[#E2D5C3] underline decoration-[#A37E63] decoration-2 underline-offset-8 outline-hidden transition-colors hover:text-[#FAF8F3] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C8A387] motion-reduce:transition-none"
+        className="min-h-12 text-start font-medium text-[#DCD0BE] underline decoration-[#A37E63] decoration-2 underline-offset-8 outline-hidden transition-colors hover:text-[#F1EADA] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C8A387] motion-reduce:transition-none"
       >
         تعديل بيانات الطلب
       </button>
@@ -732,7 +737,7 @@ useEffect(() => {
         dir="rtl"
         lang="ar"
         aria-labelledby="contact-heading"
-        className="relative scroll-mt-20 overflow-x-clip bg-[#FAF8F3] py-20 sm:py-28 lg:scroll-mt-24 lg:py-32"
+        className="relative scroll-mt-20 overflow-x-clip bg-[#F1EADA] py-20 sm:py-28 lg:scroll-mt-24 lg:py-32"
         style={bodyFont}
       >
         <div className="mx-auto grid w-full max-w-[1320px] grid-cols-1 gap-y-16 px-5 sm:px-8 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-x-12 lg:gap-y-16 lg:px-12 xl:gap-x-20">
@@ -746,7 +751,7 @@ useEffect(() => {
             <motion.h2
               id="contact-heading"
               variants={rise}
-              className="text-[2.75rem] leading-[1.2] text-[#0E2B49] sm:text-6xl xl:text-7xl"
+              className="text-[2.75rem] leading-[1.2] text-[#0F2C48] sm:text-6xl xl:text-7xl"
               style={headingFont}
             >
               <strong className="flex items-center gap-5 font-extrabold">
@@ -761,11 +766,11 @@ useEffect(() => {
               <strong className="block font-extrabold">يبدأ من هنا</strong>
             </motion.h2>
 
-            <motion.p variants={rise} className="mt-7 max-w-md text-base leading-8 text-[#0E2B49]/75 sm:text-lg sm:leading-9">
+            <motion.p variants={rise} className="mt-7 max-w-md text-base leading-8 text-[#0F2C48]/75 sm:text-lg sm:leading-9">
               نحن هنا للإجابة عن استفساراتك ومساعدتك في اختيار العناية المناسبة لابتسامتك.
             </motion.p>
 
-            <div className="mt-10 grid border-b border-[#E2D5C3] sm:mt-12 sm:grid-cols-2 sm:gap-x-8 lg:grid-cols-1">
+            <div className="mt-10 grid border-b border-[#DCD0BE] sm:mt-12 sm:grid-cols-2 sm:gap-x-8 lg:grid-cols-1">
               <ContactLine
                 href={`tel:${clinic.phone}`}
                 label="اتصال مباشر"
@@ -785,7 +790,7 @@ useEffect(() => {
 
           <div
             ref={sheetRef}
-            className="relative -mx-5 scroll-mt-24 bg-[#0E2B49] px-6 py-12 sm:mx-0 sm:px-10 sm:py-14 lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:row-start-1 xl:px-14 xl:py-16"
+            className="relative -mx-5 scroll-mt-24 bg-[#0F2C48] px-6 py-12 sm:mx-0 sm:px-10 sm:py-14 lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:row-start-1 xl:px-14 xl:py-16"
           >
             <Frame />
 
@@ -815,12 +820,12 @@ useEffect(() => {
                         id="contact-form-heading"
                         ref={formHeadingRef}
                         tabIndex={-1}
-                        className="text-3xl font-bold leading-tight text-[#FAF8F3] outline-hidden sm:text-4xl"
+                        className="text-3xl font-bold leading-tight text-[#F1EADA] outline-hidden sm:text-4xl"
                         style={headingFont}
                       >
                         طلب موعد
                       </h3>
-                      <p className="mt-3 max-w-md leading-8 text-[#E2D5C3]/85">
+                      <p className="mt-3 max-w-md leading-8 text-[#DCD0BE]/85">
                         املأ بياناتك الأساسية، وسنجهّز لك رسالة جاهزة تُرسلها إلى العيادة عبر واتساب.
                       </p>
                       <ol aria-label="مراحل الحجز" className="mt-8 grid grid-cols-3 gap-3 sm:gap-5">
@@ -830,11 +835,11 @@ useEffect(() => {
                               aria-hidden="true"
                               variants={grow}
                               style={{ originX: 1 }}
-                              className={`block h-0.5 ${index === 0 ? 'bg-[#A37E63]' : 'bg-[#E2D5C3]/20'}`}
+                              className={`block h-0.5 ${index === 0 ? 'bg-[#A37E63]' : 'bg-[#DCD0BE]/20'}`}
                             />
                             <p
                               className={`mt-3 flex items-baseline gap-2 text-xs leading-5 sm:text-sm ${
-                                index === 0 ? 'font-semibold text-[#FAF8F3]' : 'text-[#E2D5C3]/70'
+                                index === 0 ? 'font-semibold text-[#F1EADA]' : 'text-[#DCD0BE]/70'
                               }`}
                             >
                               <small aria-hidden="true" className="tabular-nums text-[#C8A387]">
@@ -935,7 +940,7 @@ useEffect(() => {
                         hint="يُرجى عدم كتابة معلومات طبية حساسة."
                         className="sm:col-span-2"
                         aside={
-                          <small className="shrink-0 pt-0.5 text-xs tabular-nums text-[#E2D5C3]/70" dir="ltr">
+                          <small className="shrink-0 pt-0.5 text-xs tabular-nums text-[#DCD0BE]/70" dir="ltr">
                             {values.notes.length}/400
                           </small>
                         }
@@ -962,7 +967,7 @@ useEffect(() => {
                         whileTap="tap"
                         variants={{ rest: { scale: 1 }, hover: { scale: 1 }, tap: { scale: 0.985 } }}
                         transition={{ duration: 0.2, ease }}
-                        className="relative flex h-16 w-full items-center justify-between gap-8 overflow-hidden bg-[#FAF8F3] ps-7 pe-3 text-xl font-bold text-[#0E2B49] outline-hidden focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C8A387] sm:w-auto sm:min-w-80 sm:gap-14"
+                        className="relative flex h-16 w-full items-center justify-between gap-8 overflow-hidden bg-[#F1EADA] ps-7 pe-3 text-xl font-bold text-[#0F2C48] outline-hidden focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C8A387] sm:w-auto sm:min-w-80 sm:gap-14"
                         style={headingFont}
                       >
                         <motion.i
@@ -977,14 +982,14 @@ useEffect(() => {
                           aria-hidden="true"
                           variants={{ rest: { x: 0 }, hover: { x: -6 }, tap: { x: -10 } }}
                           transition={{ duration: 0.45, ease }}
-                          className="relative flex h-10 w-10 items-center justify-center bg-[#0E2B49] text-[#FAF8F3]"
+                          className="relative flex h-10 w-10 items-center justify-center bg-[#0F2C48] text-[#F1EADA]"
                         >
                           <FaWhatsapp className="h-5 w-5" />
                         </motion.i>
                       </motion.button>
 
-                      <p className="mt-6 border-s-2 border-[#A37E63] ps-4 text-sm leading-7 text-[#E2D5C3]/85">
-                        <strong className="font-semibold text-[#FAF8F3]">هذا طلب موعد وليس موعدًا مؤكدًا.</strong>{' '}
+                      <p className="mt-6 border-s-2 border-[#A37E63] ps-4 text-sm leading-7 text-[#DCD0BE]/85">
+                        <strong className="font-semibold text-[#F1EADA]">هذا طلب موعد وليس موعدًا مؤكدًا.</strong>{' '}
                         يتأكد موعدك بعد أن يردّ عليك فريق العيادة ويتفق معك على الوقت. عند الضغط على الزر سيفتح
                         واتساب برسالة جاهزة للإرسال.
                       </p>
@@ -1002,13 +1007,13 @@ useEffect(() => {
             viewport={viewport}
             className="lg:col-span-5 lg:col-start-1 lg:row-start-2"
           >
-            <dl className="grid gap-8 border-t border-[#E2D5C3] pt-8 sm:grid-cols-2 sm:gap-10">
+            <dl className="grid gap-8 border-t border-[#DCD0BE] pt-8 sm:grid-cols-2 sm:gap-10">
               <motion.div variants={rise}>
                 <dt className="text-sm font-medium text-[#8A6449]">العيادة</dt>
-                <dd className="mt-3 text-lg font-bold leading-8 text-[#0E2B49]" style={headingFont}>
+                <dd className="mt-3 text-lg font-bold leading-8 text-[#0F2C48]" style={headingFont}>
                   {clinic.name}
                 </dd>
-                <dd className="mt-3 flex items-center gap-2 text-[#0E2B49]/75">
+                <dd className="mt-3 flex items-center gap-2 text-[#0F2C48]/75">
                   <MapPin aria-hidden="true" className="h-4 w-4 shrink-0 text-[#8A6449]" />
                   {clinic.location}
                 </dd>
@@ -1018,11 +1023,11 @@ useEffect(() => {
                 <dt className="text-sm font-medium text-[#8A6449]">ساعات الدوام</dt>
                 {clinic.hours.length ? (
                   <dd className="mt-3">
-                    <ul className="divide-y divide-[#E2D5C3]">
+                    <ul className="divide-y divide-[#DCD0BE]">
                       {clinic.hours.map((entry) => (
-                        <li key={entry.days} className="flex items-center justify-between gap-4 py-2.5 text-[#0E2B49]">
+                        <li key={entry.days} className="flex items-center justify-between gap-4 py-2.5 text-[#0F2C48]">
                           <b className="font-medium">{entry.days}</b>
-                          <bdi dir="ltr" className="text-[#0E2B49]/75">
+                          <bdi dir="ltr" className="text-[#0F2C48]/75">
                             {entry.time}
                           </bdi>
                         </li>
@@ -1030,7 +1035,7 @@ useEffect(() => {
                     </ul>
                   </dd>
                 ) : (
-                  <dd className="mt-3 border border-dashed border-[#A37E63]/70 p-4 text-sm leading-7 text-[#0E2B49]/75">
+                  <dd className="mt-3 border border-dashed border-[#A37E63]/70 p-4 text-sm leading-7 text-[#0F2C48]/75">
                     سنضيف ساعات الدوام هنا قريبًا. للاتفاق على وقت مناسب، تواصل معنا هاتفيًا أو عبر واتساب.
                   </dd>
                 )}

@@ -34,7 +34,7 @@ function NotFound() {
   return (
     <section
       dir="rtl"
-      className="min-h-[60vh] bg-[#FAF8F3] p-12 text-[#0E2B49]"
+      className="min-h-[60vh] bg-[#F1EADA] p-12 text-[#0F2C48]"
     >
       <h1 className="text-3xl font-bold">
         الصفحة غير موجودة

@@ -50,7 +50,7 @@ export default function Testimonial3DCard({ testimonial, index, total, onSwipe, 
         }}
         whileDrag={reduced ? undefined : { scale: 1.015 }}
         style={{ rotateX: reduced || preview ? 0 : rotateX, rotateY: reduced || preview ? 0 : rotateY, transformStyle: "preserve-3d", touchAction: "pan-y" }}
-        className={`relative flex h-full w-full select-none flex-col overflow-visible rounded-[20px] text-white shadow-[0_24px_58px_-28px_rgba(14,43,73,0.55)] sm:rounded-[36px] sm:shadow-[0_30px_90px_-35px_rgba(14,43,73,0.55)] md:rounded-[42px] ${preview ? "cursor-default bg-[#244660]" : "cursor-grab bg-[#0E2B49] active:cursor-grabbing"}`}
+        className={`relative flex h-full w-full select-none flex-col overflow-visible rounded-[20px] text-white shadow-[0_24px_58px_-28px_rgba(15,44,72,0.55)] sm:rounded-[36px] sm:shadow-[0_30px_90px_-35px_rgba(15,44,72,0.55)] md:rounded-[42px] ${preview ? "cursor-default bg-[#193B59]" : "cursor-grab bg-[#0F2C48] active:cursor-grabbing"}`}
       >
         <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit] border border-[#A37E63]/25">
           <div className="absolute -right-28 -top-36 h-96 w-96 rounded-full border border-white/10" />
