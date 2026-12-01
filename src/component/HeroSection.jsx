@@ -1,5 +1,5 @@
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowLeft, CalendarDays } from "lucide-react";
+import { CalendarDays } from "lucide-react";
 
 const CLINIC_DESKTOP_IMAGE = "/Photos/HeroImg/ClinicImg.jpeg";
 const CLINIC_MOBILE_IMAGE = "/Photos/HeroImg/Clinic2.jpeg";
@@ -38,12 +38,10 @@ export default function Hero() {
         id="home"
         dir="rtl"
         aria-labelledby="clinic-hero-title"
-        className="relative isolate overflow-hidden bg-[#F7F1E8] text-[#2E2119]"
+        className="relative isolate overflow-hidden bg-[#F7F1E8]"
       >
         <div className="relative isolate overflow-hidden border-b border-[#E2D5C3]">
-          <div
-            className="pointer-events-none absolute inset-0"
-          >
+          <div className="pointer-events-none absolute inset-0">
             <picture>
               <source
                 media="(min-width: 768px), (orientation: landscape)"
@@ -62,92 +60,115 @@ export default function Hero() {
 
             <div
               aria-hidden="true"
-              className="absolute inset-0 bg-[#F7F1E8]/60 lg:bg-[linear-gradient(270deg,rgba(247,241,232,0.78)_0%,rgba(247,241,232,0.62)_28%,rgba(247,241,232,0.34)_58%,rgba(247,241,232,0.18)_100%)]"
+              className="absolute inset-0 bg-[#F7F1E8]/34 lg:bg-[linear-gradient(270deg,rgba(247,241,232,0.82)_0%,rgba(247,241,232,0.68)_28%,rgba(247,241,232,0.34)_58%,rgba(247,241,232,0.12)_100%)]"
             />
 
             <div
               aria-hidden="true"
-              className="absolute inset-0 backdrop-blur-[1.2px] lg:backdrop-blur-[0.8px]"
+              className="absolute inset-0 backdrop-blur-[1.4px] lg:backdrop-blur-[0.9px]"
             />
 
             <div
               aria-hidden="true"
-              className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#F7F1E8]/50 to-transparent"
+              className="absolute inset-0 bg-[linear-gradient(270deg,rgba(247,241,232,0.56)_0%,rgba(247,241,232,0.28)_35%,transparent_75%)] lg:hidden"
+            />
+
+            <div
+              aria-hidden="true"
+              className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#F7F1E8]/30 to-transparent"
             />
           </div>
 
-          <div className="relative mx-auto w-full max-w-[1500px] px-5 pt-8 sm:px-8 sm:pt-10 lg:px-12 lg:pt-0 xl:px-20">
-            <div className="grid grid-cols-1 items-center gap-0 lg:min-h-[640px] lg:grid-cols-[0.95fr_1.05fr] lg:gap-10 xl:min-h-[730px] xl:gap-16">
-              <div className="relative z-20 order-1 mx-auto w-full max-w-[570px] text-center lg:mx-0 lg:self-center lg:py-12 lg:text-right">
-                <h1
-                  id="clinic-hero-title"
-                  className="font-black leading-[1.12] tracking-tight lg:leading-[1.18]"
-                >
-                  <strong className="block text-[clamp(2.4rem,10vw,3.7rem)] text-[#30271F] lg:text-[clamp(3.6rem,5vw,5.5rem)]">
-                    ابتسامتك،
-                  </strong>
+          <div className="relative mx-auto w-full max-w-[1600px]">
+            <div className="relative min-h-[clamp(560px,160vw,780px)] overflow-hidden lg:grid lg:min-h-[720px] lg:grid-cols-[1fr_1fr] lg:items-center xl:min-h-[790px]">
 
-                  <strong className="block text-[clamp(2.4rem,10vw,3.7rem)] text-[#805B43] lg:text-[clamp(3.6rem,5vw,5.5rem)]">
-                    أولويتنا.
-                  </strong>
-                </h1>
+              <div className="relative z-20 mr-0 ml-auto flex w-[58%] flex-col items-center px-3 pb-10 pt-[clamp(125px,36vw,215px)] text-center sm:px-6 lg:mr-0 lg:w-full lg:items-start lg:py-16 lg:pr-14 lg:pl-4 lg:text-right xl:pr-24">
 
-                <p
-                  className="mx-auto mt-5 max-w-[330px] text-[15px] font-medium leading-[1.95] text-[#514940] sm:max-w-[390px] sm:text-base lg:mx-0 lg:mt-7 lg:max-w-[500px] lg:text-lg lg:leading-[2.1] xl:text-xl"
-                >
-                  أهلًا بك في عيادة د. رأفت ماجد، رعاية
-                  متكاملة لأسنانك بأحدث التقنيات، وبيئة
-                  مريحة تمنحك الثقة من أول زيارة.
-                </p>
+                <div className="w-full max-w-[620px]">
 
-                <div className="mx-auto mt-6 flex w-fit max-w-full flex-wrap items-center justify-center gap-3 lg:mx-0 lg:mt-8 lg:justify-start lg:gap-4">
-                  <a
-                    href="#contact"
-                    className="inline-flex min-h-[44px] items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#8A6B4B] px-4 text-[12px] font-bold text-white shadow-[0_7px_18px_rgba(76,49,28,0.26),0_2px_5px_rgba(76,49,28,0.12)] hover:bg-[#75573A] hover:shadow-[0_10px_24px_rgba(76,49,28,0.32)] sm:min-h-[46px] sm:px-5 sm:text-sm lg:min-h-[50px] lg:px-7"
+                  <h1
+                    id="clinic-hero-title"
+                    className="text-[clamp(1.35rem,5.3vw,2.8rem)] font-black leading-[1.4] text-[#0F2C48] sm:text-[clamp(2rem,5vw,3.2rem)] lg:text-[clamp(3rem,4.7vw,5.1rem)] lg:leading-[1.3]"
                   >
-                    <CalendarDays
-                      size={16}
-                      aria-hidden="true"
-                      className="shrink-0"
-                    />
+                    دقّة تستحق ثقتك
+                  </h1>
 
-                    احجز موعدك الآن
-                  </a>
-
-                  <a
-                    href="#services"
-                    className="inline-flex min-h-[44px] items-center justify-center gap-2 whitespace-nowrap rounded-full border border-[#8A6B4B]/70 bg-[#FFFDF9]/88 px-4 text-[12px] font-bold text-[#75573A] shadow-[0_7px_18px_rgba(76,49,28,0.16),0_2px_5px_rgba(76,49,28,0.08)] backdrop-blur-sm hover:bg-[#8A6B4B] hover:text-white hover:shadow-[0_10px_24px_rgba(76,49,28,0.24)] sm:min-h-[46px] sm:px-5 sm:text-sm lg:min-h-[50px] lg:px-7"
+                  <div
+                    aria-hidden="true"
+                    className="mx-auto mt-2 flex w-[94%] justify-center lg:mx-0 lg:mt-4 lg:w-[85%] lg:justify-start"
                   >
-                    اكتشف خدماتنا
+                    <svg
+                      viewBox="0 0 280 28"
+                      fill="none"
+                      preserveAspectRatio="none"
+                      className="h-[14px] w-full lg:h-[25px]"
+                    >
+                      <path
+                        d="M2 25 Q140 -17 278 20"
+                        stroke="#A37E63"
+                        strokeWidth="2.5"
+                        strokeLinecap="round"
+                      />
+                    </svg>
+                  </div>
 
-                    <ArrowLeft
-                      size={15}
-                      aria-hidden="true"
-                      className="shrink-0"
-                    />
-                  </a>
+                  <p className="mx-auto mt-3 max-w-[290px] text-[clamp(12px,3.1vw,16px)] font-semibold leading-[1.9] text-[#0F2C48] lg:mx-0 lg:mt-5 lg:max-w-[520px] lg:text-[clamp(1.1rem,1.7vw,1.6rem)]">
+                    د. رأفت ماجد لطب وتجميل الأسنان
+                  </p>
+
+                  <p className="mt-5 hidden max-w-[490px] text-lg font-medium leading-[2.1] text-[#514940] lg:block xl:text-xl">
+                    عناية متكاملة بأسنانك، تجمع بين الخبرة
+                    السريرية والتقنيات الحديثة، في بيئة مريحة
+                    تمنحك الثقة من أول زيارة.
+                  </p>
+
+                  <div className="mx-auto mt-6 grid w-full max-w-[310px] grid-cols-2 items-center gap-2 sm:gap-3 lg:mx-0 lg:mt-9 lg:flex lg:max-w-none lg:flex-wrap lg:justify-start lg:gap-4">
+
+                    <a
+                      href="#contact"
+                      className="inline-flex min-h-[44px] min-w-0 items-center justify-center gap-1 rounded-full bg-[#A37E63] px-1.5 text-[clamp(10px,2.8vw,12px)] font-bold text-white shadow-[0_7px_18px_rgba(99,67,39,0.22),0_2px_5px_rgba(99,67,39,0.08)] hover:bg-[#805B43] sm:px-4 sm:text-sm lg:min-h-[52px] lg:gap-2 lg:px-8 lg:text-base"
+                    >
+                      <CalendarDays
+                        size={14}
+                        aria-hidden="true"
+                        className="shrink-0 lg:h-5 lg:w-5"
+                      />
+
+                      احجز موعدك
+                    </a>
+
+                    <a
+                      href="#results"
+                      className="inline-flex min-h-[44px] min-w-0 items-center justify-center rounded-full border border-[#0F2C48]/80 bg-[#FFFDF9]/85 px-1.5 text-[clamp(10px,2.8vw,12px)] font-bold text-[#0F2C48] shadow-[0_6px_16px_rgba(15,44,72,0.10),0_2px_5px_rgba(15,44,72,0.05)] hover:bg-[#0F2C48] hover:text-white sm:px-4 sm:text-sm lg:min-h-[52px] lg:px-8 lg:text-base"
+                    >
+                      شاهد حالاتنا
+                    </a>
+
+                  </div>
                 </div>
               </div>
 
-              <div className="order-2 relative -mt-3 flex w-full items-end justify-center self-end lg:mt-0 lg:h-[640px] xl:h-[730px]">
-                <div
-                  className="relative mx-auto flex w-full max-w-[320px] items-end justify-center sm:max-w-[365px] lg:h-full lg:max-w-[540px] xl:max-w-[590px]"
-                >
+              <div className="pointer-events-none absolute bottom-0 left-[-11%] z-10 flex h-[92%] w-[74%] items-end justify-center lg:relative lg:bottom-auto lg:left-auto lg:h-[720px] lg:w-full lg:self-end xl:h-[790px]">
+
+                <div className="relative flex h-full w-full max-w-[475px] items-end justify-center lg:max-w-[585px] xl:max-w-[650px]">
+
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute bottom-8 h-24 w-[72%] rounded-full bg-white/35 blur-3xl lg:bottom-10 lg:w-[60%]"
+                    className="absolute bottom-8 left-1/2 h-[62%] w-[84%] -translate-x-1/2 rounded-full bg-white/28 blur-3xl"
                   />
 
                   <img
                     src={DOCTOR_IMAGE}
                     alt="الدكتور رأفت ماجد"
-                    className="pointer-events-none relative block w-full select-none object-contain object-bottom drop-shadow-[0_22px_36px_rgba(32,24,18,0.16)] [filter:drop-shadow(0_22px_32px_rgba(0,0,0,0.14))] saturate-[1.03] contrast-[1.02] brightness-[1.01] lg:h-full lg:origin-bottom lg:translate-y-[6px]"
+                    className="relative z-10 block h-full w-full origin-bottom scale-[1.03] select-none object-contain object-bottom drop-shadow-[0_18px_30px_rgba(32,24,18,0.14)] saturate-[1.03] contrast-[1.02] brightness-[1.01] lg:scale-[1.025]"
                     loading="eager"
                     fetchPriority="high"
                     draggable={false}
                   />
+
                 </div>
               </div>
+
             </div>
           </div>
         </div>
