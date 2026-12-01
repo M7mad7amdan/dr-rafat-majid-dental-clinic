@@ -10,26 +10,6 @@ const EASE = [0.22, 1, 0.36, 1];
 export default function Hero() {
   const reducedMotion = Boolean(useReducedMotion());
 
-  const entrance = (delay = 0, distance = 22) => ({
-    initial: reducedMotion
-      ? false
-      : {
-          opacity: 0,
-          y: distance,
-          filter: "blur(5px)",
-        },
-    animate: {
-      opacity: 1,
-      y: 0,
-      filter: "blur(0px)",
-    },
-    transition: {
-      duration: reducedMotion ? 0 : 0.75,
-      delay: reducedMotion ? 0 : delay,
-      ease: EASE,
-    },
-  });
-
   const reveal = (delay = 0) => ({
     initial: reducedMotion
       ? false
@@ -61,15 +41,7 @@ export default function Hero() {
         className="relative isolate overflow-hidden bg-[#F7F1E8] text-[#2E2119]"
       >
         <div className="relative isolate overflow-hidden border-b border-[#E2D5C3]">
-          <motion.div
-            initial={
-              reducedMotion ? false : { opacity: 0 }
-            }
-            animate={{ opacity: 1 }}
-            transition={{
-              duration: reducedMotion ? 0 : 0.8,
-              ease: EASE,
-            }}
+          <div
             className="pointer-events-none absolute inset-0"
           >
             <picture>
@@ -90,39 +62,24 @@ export default function Hero() {
 
             <div
               aria-hidden="true"
-              className="absolute inset-0 bg-[#F7F1E8]/64 lg:bg-[linear-gradient(270deg,rgba(247,241,232,0.78)_0%,rgba(247,241,232,0.62)_28%,rgba(247,241,232,0.34)_58%,rgba(247,241,232,0.18)_100%)]"
+              className="absolute inset-0 bg-[#F7F1E8]/60 lg:bg-[linear-gradient(270deg,rgba(247,241,232,0.78)_0%,rgba(247,241,232,0.62)_28%,rgba(247,241,232,0.34)_58%,rgba(247,241,232,0.18)_100%)]"
             />
 
             <div
               aria-hidden="true"
-              className="absolute inset-0 backdrop-blur-[1.6px] lg:backdrop-blur-[1px]"
+              className="absolute inset-0 backdrop-blur-[1.2px] lg:backdrop-blur-[0.8px]"
             />
 
             <div
               aria-hidden="true"
               className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#F7F1E8]/50 to-transparent"
             />
-          </motion.div>
+          </div>
 
           <div className="relative mx-auto w-full max-w-[1500px] px-5 pt-8 sm:px-8 sm:pt-10 lg:px-12 lg:pt-0 xl:px-20">
             <div className="grid grid-cols-1 items-center gap-0 lg:min-h-[640px] lg:grid-cols-[0.95fr_1.05fr] lg:gap-10 xl:min-h-[730px] xl:gap-16">
               <div className="relative z-20 order-1 mx-auto w-full max-w-[570px] text-center lg:mx-0 lg:self-center lg:py-12 lg:text-right">
-                <motion.div
-                  {...entrance(0.75, 12)}
-                  className="mx-auto mb-5 inline-flex items-center justify-center gap-2 rounded-full border border-[#D7C3AC] bg-[#FFF9F2]/85 px-4 py-2 shadow-[0_6px_18px_rgba(139,104,72,0.08)] lg:mx-0 lg:mb-7 lg:px-6 lg:py-2.5"
-                >
-                  <div
-                    aria-hidden="true"
-                    className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#8B6848]"
-                  />
-
-                  <p className="text-[12px] font-bold text-[#805B43] sm:text-sm lg:text-base">
-                    عيادة طب وتجميل الأسنان
-                  </p>
-                </motion.div>
-
-                <motion.h1
-                  {...entrance(0.95, 24)}
+                <h1
                   id="clinic-hero-title"
                   className="font-black leading-[1.12] tracking-tight lg:leading-[1.18]"
                 >
@@ -133,32 +90,20 @@ export default function Hero() {
                   <strong className="block text-[clamp(2.4rem,10vw,3.7rem)] text-[#805B43] lg:text-[clamp(3.6rem,5vw,5.5rem)]">
                     أولويتنا.
                   </strong>
-                </motion.h1>
+                </h1>
 
-                <motion.p
-                  {...entrance(1.15, 18)}
+                <p
                   className="mx-auto mt-5 max-w-[330px] text-[15px] font-medium leading-[1.95] text-[#514940] sm:max-w-[390px] sm:text-base lg:mx-0 lg:mt-7 lg:max-w-[500px] lg:text-lg lg:leading-[2.1] xl:text-xl"
                 >
                   أهلًا بك في عيادة د. رأفت ماجد، رعاية
                   متكاملة لأسنانك بأحدث التقنيات، وبيئة
                   مريحة تمنحك الثقة من أول زيارة.
-                </motion.p>
+                </p>
 
                 <div className="mx-auto mt-6 flex w-fit max-w-full flex-wrap items-center justify-center gap-3 lg:mx-0 lg:mt-8 lg:justify-start lg:gap-4">
-                  <motion.a
-                    {...entrance(1.35, 12)}
+                  <a
                     href="#contact"
-                    whileHover={
-                      reducedMotion
-                        ? undefined
-                        : { y: -3 }
-                    }
-                    whileTap={
-                      reducedMotion
-                        ? undefined
-                        : { scale: 0.97 }
-                    }
-                    className="inline-flex min-h-[44px] items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#8A6B4B] px-4 text-[12px] font-bold text-white shadow-[0_7px_18px_rgba(76,49,28,0.26),0_2px_5px_rgba(76,49,28,0.12)] transition-[background-color,box-shadow] duration-300 hover:bg-[#75573A] hover:shadow-[0_10px_24px_rgba(76,49,28,0.32)] sm:min-h-[46px] sm:px-5 sm:text-sm lg:min-h-[50px] lg:px-7"
+                    className="inline-flex min-h-[44px] items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#8A6B4B] px-4 text-[12px] font-bold text-white shadow-[0_7px_18px_rgba(76,49,28,0.26),0_2px_5px_rgba(76,49,28,0.12)] hover:bg-[#75573A] hover:shadow-[0_10px_24px_rgba(76,49,28,0.32)] sm:min-h-[46px] sm:px-5 sm:text-sm lg:min-h-[50px] lg:px-7"
                   >
                     <CalendarDays
                       size={16}
@@ -167,22 +112,11 @@ export default function Hero() {
                     />
 
                     احجز موعدك الآن
-                  </motion.a>
+                  </a>
 
-                  <motion.a
-                    {...entrance(1.5, 12)}
+                  <a
                     href="#services"
-                    whileHover={
-                      reducedMotion
-                        ? undefined
-                        : { y: -3 }
-                    }
-                    whileTap={
-                      reducedMotion
-                        ? undefined
-                        : { scale: 0.97 }
-                    }
-                    className="inline-flex min-h-[44px] items-center justify-center gap-2 whitespace-nowrap rounded-full border border-[#8A6B4B]/70 bg-[#FFFDF9]/88 px-4 text-[12px] font-bold text-[#75573A] shadow-[0_7px_18px_rgba(76,49,28,0.16),0_2px_5px_rgba(76,49,28,0.08)] backdrop-blur-sm transition-[background-color,color,box-shadow] duration-300 hover:bg-[#8A6B4B] hover:text-white hover:shadow-[0_10px_24px_rgba(76,49,28,0.24)] sm:min-h-[46px] sm:px-5 sm:text-sm lg:min-h-[50px] lg:px-7"
+                    className="inline-flex min-h-[44px] items-center justify-center gap-2 whitespace-nowrap rounded-full border border-[#8A6B4B]/70 bg-[#FFFDF9]/88 px-4 text-[12px] font-bold text-[#75573A] shadow-[0_7px_18px_rgba(76,49,28,0.16),0_2px_5px_rgba(76,49,28,0.08)] backdrop-blur-sm hover:bg-[#8A6B4B] hover:text-white hover:shadow-[0_10px_24px_rgba(76,49,28,0.24)] sm:min-h-[46px] sm:px-5 sm:text-sm lg:min-h-[50px] lg:px-7"
                   >
                     اكتشف خدماتنا
 
@@ -191,13 +125,12 @@ export default function Hero() {
                       aria-hidden="true"
                       className="shrink-0"
                     />
-                  </motion.a>
+                  </a>
                 </div>
               </div>
 
               <div className="order-2 relative -mt-3 flex w-full items-end justify-center self-end lg:mt-0 lg:h-[640px] xl:h-[730px]">
-                <motion.div
-                  {...entrance(0.3, 30)}
+                <div
                   className="relative mx-auto flex w-full max-w-[320px] items-end justify-center sm:max-w-[365px] lg:h-full lg:max-w-[540px] xl:max-w-[590px]"
                 >
                   <div
@@ -213,7 +146,7 @@ export default function Hero() {
                     fetchPriority="high"
                     draggable={false}
                   />
-                </motion.div>
+                </div>
               </div>
             </div>
           </div>
