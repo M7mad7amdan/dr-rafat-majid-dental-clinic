@@ -183,10 +183,10 @@ export default function Hero() {
         aria-labelledby="clinic-vision-title"
         className="relative overflow-hidden border-y border-brand-border bg-brand-surface px-6 py-16 text-brand-primary sm:px-10 sm:py-20 lg:px-16 lg:py-28"
       >
-        <div
+        {/* <div
           aria-hidden="true"
           className="pointer-events-none absolute -left-40 -top-40 h-[400px] w-[400px] rounded-full border border-brand-accent/15"
-        />
+        /> */}
 
         <div className="relative mx-auto grid max-w-[1400px] gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
           <motion.div
