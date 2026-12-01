@@ -51,7 +51,7 @@ export default function Hero() {
               <img
                 src={CLINIC_MOBILE_IMAGE}
                 alt="عيادات الدكتور رأفت ماجد"
-                className="absolute inset-0 h-full w-full select-none object-cover object-center"
+                className="absolute inset-0 h-[calc(100%+60px)] w-full -translate-y-[60px] select-none object-cover object-center lg:h-full lg:translate-y-0"
                 loading="eager"
                 fetchPriority="high"
                 draggable={false}
@@ -60,22 +60,22 @@ export default function Hero() {
 
             <div
               aria-hidden="true"
-              className="absolute inset-0 bg-[#F7F1E8]/18 lg:bg-[linear-gradient(270deg,rgba(247,241,232,0.65)_0%,rgba(247,241,232,0.46)_28%,rgba(247,241,232,0.18)_58%,rgba(247,241,232,0.06)_100%)]"
+              className="absolute inset-0 bg-[#F7F1E8]/8 lg:bg-[linear-gradient(270deg,rgba(247,241,232,0.25)_0%,rgba(247,241,232,0.18)_28%,rgba(247,241,232,0.08)_58%,rgba(247,241,232,0.03)_100%)]"
             />
 
             <div
               aria-hidden="true"
-              className="absolute inset-0 backdrop-blur-[0.5px] lg:backdrop-blur-[0.4px]"
+              className="absolute inset-0 backdrop-blur-[0.15px] lg:backdrop-blur-[0.1px]"
             />
 
             <div
               aria-hidden="true"
-              className="absolute inset-0 bg-[linear-gradient(270deg,rgba(247,241,232,0.35)_0%,rgba(247,241,232,0.15)_35%,transparent_75%)] lg:hidden"
+              className="absolute inset-0 bg-[linear-gradient(270deg,rgba(247,241,232,0.12)_0%,rgba(247,241,232,0.06)_35%,transparent_75%)] lg:hidden"
             />
 
             <div
               aria-hidden="true"
-              className="absolute right-0 top-[20%] h-[52%] w-[66%] bg-[#F7F1E8]/55 backdrop-blur-[5px] [mask-image:radial-gradient(ellipse_at_70%_50%,black_15%,rgba(0,0,0,0.85)_35%,transparent_75%)] lg:top-[19%] lg:h-[70%] lg:w-[58%] lg:backdrop-blur-[7px]"
+              className="absolute right-0 top-[34%] h-[52%] w-[66%] bg-[#F7F1E8]/55 backdrop-blur-[5px] [mask-image:radial-gradient(ellipse_at_70%_55%,black_15%,rgba(0,0,0,0.85)_35%,transparent_75%)] lg:top-[29%] lg:h-[64%] lg:w-[58%] lg:backdrop-blur-[7px]"
             />
 
             <div
@@ -86,7 +86,7 @@ export default function Hero() {
 
           <div className="relative mx-auto w-full max-w-[1600px]">
             <div className="relative min-h-[clamp(560px,160vw,780px)] overflow-hidden lg:grid lg:min-h-[720px] lg:grid-cols-[1fr_1fr] lg:items-center xl:min-h-[790px]">
-              <div className="relative z-20 mr-0 ml-auto flex w-[58%] flex-col items-center px-3 pb-10 pt-[clamp(165px,calc(41vw+18px),255px)] text-center sm:px-6 lg:mr-0 lg:w-full lg:translate-y-8 lg:items-start lg:py-16 lg:pr-14 lg:pl-4 lg:text-right xl:pr-24">
+              <div className="relative z-20 mr-0 ml-auto flex w-[58%] flex-col items-center px-3 pb-10 pt-[clamp(220px,calc(52vw+18px),315px)] text-center sm:px-6 lg:mr-0 lg:w-full lg:translate-y-[64px] lg:items-start lg:py-16 lg:pr-14 lg:pl-4 lg:text-right xl:pr-24">
                 <div className="w-full max-w-[620px]">
                   <h1
                     id="clinic-hero-title"
@@ -140,7 +140,7 @@ export default function Hero() {
 
                     <a
                       href="#results"
-                      className="inline-flex min-h-[42px] min-w-0 items-center justify-center whitespace-nowrap rounded-full border border-[#0F2C48] bg-transparent px-1.5 text-[clamp(10px,2.8vw,12px)] font-bold text-[#0F2C48] hover:bg-[#0F2C48] hover:text-white sm:min-h-[46px] sm:px-4 sm:text-sm lg:min-h-[54px] lg:px-6 lg:text-base"
+                      className="inline-flex min-h-[42px] min-w-0 items-center justify-center whitespace-nowrap rounded-full border border-[#F1EADA] bg-[#0F2C48]/25 px-1.5 text-[clamp(10px,2.8vw,12px)] font-bold text-white backdrop-blur-[8px] hover:bg-[#0F2C48]/40 sm:min-h-[46px] sm:px-4 sm:text-sm lg:min-h-[54px] lg:px-6 lg:text-base"
                     >
                       شاهد حالاتنا
                     </a>
