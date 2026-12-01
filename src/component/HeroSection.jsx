@@ -60,35 +60,37 @@ export default function Hero() {
 
             <div
               aria-hidden="true"
-              className="absolute inset-0 bg-[#F7F1E8]/34 lg:bg-[linear-gradient(270deg,rgba(247,241,232,0.82)_0%,rgba(247,241,232,0.68)_28%,rgba(247,241,232,0.34)_58%,rgba(247,241,232,0.12)_100%)]"
+              className="absolute inset-0 bg-[#F7F1E8]/18 lg:bg-[linear-gradient(270deg,rgba(247,241,232,0.65)_0%,rgba(247,241,232,0.46)_28%,rgba(247,241,232,0.18)_58%,rgba(247,241,232,0.06)_100%)]"
             />
 
             <div
               aria-hidden="true"
-              className="absolute inset-0 backdrop-blur-[1.4px] lg:backdrop-blur-[0.9px]"
+              className="absolute inset-0 backdrop-blur-[0.5px] lg:backdrop-blur-[0.4px]"
             />
 
             <div
               aria-hidden="true"
-              className="absolute inset-0 bg-[linear-gradient(270deg,rgba(247,241,232,0.56)_0%,rgba(247,241,232,0.28)_35%,transparent_75%)] lg:hidden"
+              className="absolute inset-0 bg-[linear-gradient(270deg,rgba(247,241,232,0.35)_0%,rgba(247,241,232,0.15)_35%,transparent_75%)] lg:hidden"
             />
 
             <div
               aria-hidden="true"
-              className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#F7F1E8]/30 to-transparent"
+              className="absolute right-0 top-[20%] h-[52%] w-[66%] bg-[#F7F1E8]/55 backdrop-blur-[5px] [mask-image:radial-gradient(ellipse_at_70%_50%,black_15%,rgba(0,0,0,0.85)_35%,transparent_75%)] lg:top-[19%] lg:h-[70%] lg:w-[58%] lg:backdrop-blur-[7px]"
+            />
+
+            <div
+              aria-hidden="true"
+              className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#F7F1E8]/25 to-transparent"
             />
           </div>
 
           <div className="relative mx-auto w-full max-w-[1600px]">
             <div className="relative min-h-[clamp(560px,160vw,780px)] overflow-hidden lg:grid lg:min-h-[720px] lg:grid-cols-[1fr_1fr] lg:items-center xl:min-h-[790px]">
-
-              <div className="relative z-20 mr-0 ml-auto flex w-[58%] flex-col items-center px-3 pb-10 pt-[clamp(125px,36vw,215px)] text-center sm:px-6 lg:mr-0 lg:w-full lg:items-start lg:py-16 lg:pr-14 lg:pl-4 lg:text-right xl:pr-24">
-
+              <div className="relative z-20 mr-0 ml-auto flex w-[58%] flex-col items-center px-3 pb-10 pt-[clamp(165px,calc(41vw+18px),255px)] text-center sm:px-6 lg:mr-0 lg:w-full lg:translate-y-8 lg:items-start lg:py-16 lg:pr-14 lg:pl-4 lg:text-right xl:pr-24">
                 <div className="w-full max-w-[620px]">
-
                   <h1
                     id="clinic-hero-title"
-                    className="text-[clamp(1.35rem,5.3vw,2.8rem)] font-black leading-[1.4] text-[#0F2C48] sm:text-[clamp(2rem,5vw,3.2rem)] lg:text-[clamp(3rem,4.7vw,5.1rem)] lg:leading-[1.3]"
+                    className="text-[clamp(1.65rem,6.3vw,3.3rem)] font-black leading-[1.35] tracking-tight text-[#0F2C48] sm:text-[clamp(2.35rem,5.7vw,3.8rem)] lg:text-[clamp(3.6rem,5.4vw,5.9rem)] lg:leading-[1.25]"
                   >
                     دقّة تستحق ثقتك
                   </h1>
@@ -112,8 +114,8 @@ export default function Hero() {
                     </svg>
                   </div>
 
-                  <p className="mx-auto mt-3 max-w-[290px] text-[clamp(12px,3.1vw,16px)] font-semibold leading-[1.9] text-[#0F2C48] lg:mx-0 lg:mt-5 lg:max-w-[520px] lg:text-[clamp(1.1rem,1.7vw,1.6rem)]">
-                    د. رأفت ماجد لطب وتجميل الأسنان
+                  <p className="mx-auto mt-3 max-w-[290px] text-[clamp(12px,3.2vw,16px)] font-semibold leading-[1.9] text-[#0F2C48] lg:mx-0 lg:mt-5 lg:max-w-[560px] lg:text-[clamp(1.1rem,1.7vw,1.6rem)]">
+                    د. رأفت ماجد لطب وتجميل وزراعة الأسنان
                   </p>
 
                   <p className="mt-5 hidden max-w-[490px] text-lg font-medium leading-[2.1] text-[#514940] lg:block xl:text-xl">
@@ -122,36 +124,32 @@ export default function Hero() {
                     تمنحك الثقة من أول زيارة.
                   </p>
 
-                  <div className="mx-auto mt-6 grid w-full max-w-[310px] grid-cols-2 items-center gap-2 sm:gap-3 lg:mx-0 lg:mt-9 lg:flex lg:max-w-none lg:flex-wrap lg:justify-start lg:gap-4">
-
+                  <div className="mx-auto mt-6 grid w-full max-w-[310px] grid-cols-2 items-center gap-2 sm:gap-3 lg:mx-0 lg:mt-9 lg:max-w-[460px] lg:gap-4">
                     <a
                       href="#contact"
-                      className="inline-flex min-h-[44px] min-w-0 items-center justify-center gap-1 rounded-full bg-[#A37E63] px-1.5 text-[clamp(10px,2.8vw,12px)] font-bold text-white shadow-[0_7px_18px_rgba(99,67,39,0.22),0_2px_5px_rgba(99,67,39,0.08)] hover:bg-[#805B43] sm:px-4 sm:text-sm lg:min-h-[52px] lg:gap-2 lg:px-8 lg:text-base"
+                      className="inline-flex min-h-[42px] min-w-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-[#A37E63] bg-[#A37E63] px-1.5 text-[clamp(10px,2.8vw,12px)] font-bold text-white shadow-[0_5px_14px_rgba(99,67,39,0.15)] hover:border-[#805B43] hover:bg-[#805B43] sm:min-h-[46px] sm:px-4 sm:text-sm lg:min-h-[54px] lg:gap-3 lg:px-6 lg:text-base"
                     >
                       <CalendarDays
                         size={14}
+                        strokeWidth={1.8}
                         aria-hidden="true"
-                        className="shrink-0 lg:h-5 lg:w-5"
+                        className="shrink-0 lg:h-6 lg:w-6"
                       />
-
                       احجز موعدك
                     </a>
 
                     <a
                       href="#results"
-                      className="inline-flex min-h-[44px] min-w-0 items-center justify-center rounded-full border border-[#0F2C48]/80 bg-[#FFFDF9]/85 px-1.5 text-[clamp(10px,2.8vw,12px)] font-bold text-[#0F2C48] shadow-[0_6px_16px_rgba(15,44,72,0.10),0_2px_5px_rgba(15,44,72,0.05)] hover:bg-[#0F2C48] hover:text-white sm:px-4 sm:text-sm lg:min-h-[52px] lg:px-8 lg:text-base"
+                      className="inline-flex min-h-[42px] min-w-0 items-center justify-center whitespace-nowrap rounded-full border border-[#0F2C48] bg-transparent px-1.5 text-[clamp(10px,2.8vw,12px)] font-bold text-[#0F2C48] hover:bg-[#0F2C48] hover:text-white sm:min-h-[46px] sm:px-4 sm:text-sm lg:min-h-[54px] lg:px-6 lg:text-base"
                     >
                       شاهد حالاتنا
                     </a>
-
                   </div>
                 </div>
               </div>
 
               <div className="pointer-events-none absolute bottom-0 left-[-11%] z-10 flex h-[92%] w-[74%] items-end justify-center lg:relative lg:bottom-auto lg:left-auto lg:h-[720px] lg:w-full lg:self-end xl:h-[790px]">
-
                 <div className="relative flex h-full w-full max-w-[475px] items-end justify-center lg:max-w-[585px] xl:max-w-[650px]">
-
                   <div
                     aria-hidden="true"
                     className="absolute bottom-8 left-1/2 h-[62%] w-[84%] -translate-x-1/2 rounded-full bg-white/28 blur-3xl"
@@ -165,10 +163,8 @@ export default function Hero() {
                     fetchPriority="high"
                     draggable={false}
                   />
-
                 </div>
               </div>
-
             </div>
           </div>
         </div>
@@ -209,9 +205,7 @@ export default function Hero() {
             </h2>
 
             <motion.div
-              initial={
-                reducedMotion ? false : { scaleX: 0 }
-              }
+              initial={reducedMotion ? false : { scaleX: 0 }}
               whileInView={{ scaleX: 1 }}
               viewport={{ once: true }}
               transition={{
