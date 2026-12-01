@@ -75,7 +75,7 @@ export default function Hero() {
 
             <div
               aria-hidden="true"
-              className="absolute right-0 top-[34%] h-[52%] w-[66%] bg-[#F7F1E8]/55 backdrop-blur-[5px] [mask-image:radial-gradient(ellipse_at_70%_55%,black_15%,rgba(0,0,0,0.85)_35%,transparent_75%)] lg:top-[29%] lg:h-[64%] lg:w-[58%] lg:backdrop-blur-[7px]"
+              className="absolute right-0 top-[34%] h-[52%] w-[66%] bg-[#F7F1E8]/70 backdrop-blur-[7px] [mask-image:radial-gradient(ellipse_at_70%_55%,black_20%,rgba(0,0,0,0.85)_40%,transparent_75%)] lg:top-[29%] lg:h-[64%] lg:w-[58%] lg:backdrop-blur-[9px]"
             />
 
             <div
@@ -90,7 +90,7 @@ export default function Hero() {
                 <div className="w-full max-w-[620px]">
                   <h1
                     id="clinic-hero-title"
-                    className="text-[clamp(1.65rem,6.3vw,3.3rem)] font-black leading-[1.35] tracking-tight text-[#0F2C48] sm:text-[clamp(2.35rem,5.7vw,3.8rem)] lg:text-[clamp(3.6rem,5.4vw,5.9rem)] lg:leading-[1.25]"
+                    className="text-[clamp(1.65rem,6.3vw,3.3rem)] font-black leading-[1.35] tracking-tight text-[#081D33] [text-shadow:0_1px_8px_rgba(255,250,242,0.75)] sm:text-[clamp(2.35rem,5.7vw,3.8rem)] lg:text-[clamp(3.6rem,5.4vw,5.9rem)] lg:leading-[1.25]"
                   >
                     دقّة تستحق ثقتك
                   </h1>
@@ -114,11 +114,11 @@ export default function Hero() {
                     </svg>
                   </div>
 
-                  <p className="mx-auto mt-3 max-w-[290px] text-[clamp(12px,3.2vw,16px)] font-semibold leading-[1.9] text-[#0F2C48] lg:mx-0 lg:mt-5 lg:max-w-[560px] lg:text-[clamp(1.1rem,1.7vw,1.6rem)]">
+                  <p className="mx-auto mt-3 max-w-[290px] text-[clamp(13px,3.5vw,18px)] font-bold leading-[1.8] text-[#081D33] [text-shadow:0_1px_6px_rgba(255,250,242,0.85)] lg:mx-0 lg:mt-5 lg:max-w-[560px] lg:text-[clamp(1.2rem,1.8vw,1.7rem)]">
                     د. رأفت ماجد لطب وتجميل وزراعة الأسنان
                   </p>
 
-                  <p className="mt-5 hidden max-w-[490px] text-lg font-medium leading-[2.1] text-[#514940] lg:block xl:text-xl">
+                  <p className="mt-5 hidden max-w-[490px] text-lg font-semibold leading-[2.1] text-[#24364B] [text-shadow:0_1px_5px_rgba(255,250,242,0.65)] lg:block xl:text-xl">
                     عناية متكاملة بأسنانك، تجمع بين الخبرة
                     السريرية والتقنيات الحديثة، في بيئة مريحة
                     تمنحك الثقة من أول زيارة.
@@ -240,10 +240,10 @@ export default function Hero() {
               وراحتك تبدأ من لحظة حجز موعدك. نهتمّ بوقتك،
               وبدفء الاستقبال، وبأجواء العيادة حتى
               رائحتها. وأثناء العلاج، نوضّح لك كل خطوة
-              ونختار التقنيات المناسبة لتخفيف الألم
-              والقلق. هكذا نكسب ثقتك، حين تعرف لماذا
-              نوصي بعلاجك، وتشارك في قراره، وتلمس أثر
-              هذه العناية في كل زيارة.
+              ونختار التقنيات المناسبة لتخفيف الألم والقلق.
+              هكذا نكسب ثقتك، حين تعرف لماذا نوصي بعلاجك،
+              وتشارك في قراره، وتلمس أثر هذه العناية في
+              كل زيارة.
             </p>
           </motion.div>
         </div>
