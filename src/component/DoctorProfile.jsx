@@ -1,8 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
-import { ArrowUpLeft, Award, GraduationCap, ChevronLeft, ChevronRight, X, FileBadge } from "lucide-react";
-
-const DOCTOR_IMAGE = "/Photos/HeroImg/DoctorImg.JPEG";
+import { ArrowUpLeft, Award, ChevronLeft, ChevronRight, X, FileBadge } from "lucide-react";
 
 const certificates = [
   {
@@ -165,15 +163,7 @@ export default function DoctorProfile() {
     <section id="doctor" dir="rtl" aria-labelledby="doctor-profile-title" className="relative isolate scroll-mt-28 overflow-hidden bg-brand-surface px-5 py-16 text-brand-primary sm:px-10 sm:py-24 lg:px-16 lg:py-28">
       <div className="mx-auto max-w-[1350px]">
         <motion.div {...reveal()} className="mb-10 flex items-center gap-4 border-b border-brand-border pb-5 lg:mb-16"><div className="h-px w-10 bg-brand-accent" /><p className="text-sm font-bold text-brand-accent-dark sm:text-base">تعرّف على طبيبك</p></motion.div>
-        <div className="grid items-start gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
-          <motion.figure {...reveal(0.1)} className="relative mx-auto w-full max-w-[450px] ">
-            <div aria-hidden="true" className="absolute -inset-2 rounded-t-[190px] rounded-b-[24px] border border-brand-accent/60 sm:-inset-3" />
-            <div className="group relative aspect-[4/5] overflow-hidden rounded-t-[190px] rounded-b-[20px] bg-brand-cream">
-              <img src={DOCTOR_IMAGE} alt="الدكتور رأفت ماجد" loading="lazy" className="h-full w-full object-cover object-[50%_30%] transition-transform duration-700 motion-safe:group-hover:scale-[1.035]" />
-              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-brand-primary/95 via-brand-primary/60 to-transparent px-6 pb-6 pt-20 text-white"><p className="text-2xl font-bold sm:text-3xl">د. رأفت ماجد</p><p className="mt-1 text-sm text-brand-cream">طب وتجميل وزراعة الأسنان</p></div>
-            </div>
-            <figcaption className="mt-6 flex items-center gap-3 text-sm font-semibold text-brand-accent-dark"><GraduationCap size={25} strokeWidth={1.5} /><p>جامعة عين شمس – مصر</p></figcaption>
-          </motion.figure>
+        <div className="mx-auto w-full max-w-[1000px]">
           <motion.div {...reveal(0.16)}>
             <h2 id="doctor-profile-title" className="text-[clamp(2.1rem,5vw,4rem)] font-bold leading-[1.4]">د. رأفت ماجد</h2>
             <motion.div initial={reduced ? false : { scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={{ once: true }} transition={{ duration: reduced ? 0 : 0.9, ease }} className="mt-4 h-[2px] w-24 origin-right bg-brand-accent" />
