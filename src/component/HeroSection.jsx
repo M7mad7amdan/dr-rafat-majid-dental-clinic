@@ -186,9 +186,9 @@ export default function Hero() {
         id="vision"
         dir="rtl"
         aria-labelledby="clinic-vision-title"
-        className="relative overflow-hidden border-y border-brand-border bg-brand-surface px-6 py-16 text-brand-primary sm:px-10 sm:py-20 lg:px-16 lg:py-28"
+        className="relative overflow-hidden bg-brand-surface px-4 py-8 text-brand-primary sm:px-8 sm:py-12 lg:px-16 lg:py-16"
       >
-        <div className="relative mx-auto grid max-w-[1400px] gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+        <div className="relative mx-auto grid max-w-[1400px] gap-10 rounded-[28px] border border-[#E2D5C3] bg-[#F1EADA] px-6 py-10 sm:rounded-[36px] sm:px-10 sm:py-14 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20 lg:px-14 lg:py-20">
           <motion.div
             {...reveal()}
             className="lg:border-l lg:border-brand-accent/30 lg:pl-10"
@@ -248,10 +248,6 @@ export default function Hero() {
           </motion.div>
         </div>
 
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-3 mx-auto h-[8px] w-[88%] max-w-[1400px] rounded-full border border-[#E2D5C3] bg-[#F1EADA] sm:h-[10px]"
-        />
       </section>
     </>
   );
