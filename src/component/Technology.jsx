@@ -320,7 +320,7 @@ export default function Technology() {
   <h2
     id="technology-heading"
     className="mx-auto max-w-[850px] text-[clamp(1.3rem,3vw,2.25rem)] font-bold leading-[1.65] text-brand-primary"
-  >
+  ><small aria-hidden="true" dir="ltr" className="inline-block ml-3 align-middle text-sm font-bold tabular-nums text-brand-accent-dark sm:text-lg">06</small> 
     تقنيات حديثة تدعم دقّة التشخيص وجودة العناية
   </h2>
 

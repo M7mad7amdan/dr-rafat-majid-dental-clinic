@@ -291,7 +291,7 @@ export default function Results() {
           <h2
             id="patient-results-heading"
             className="text-[36px] font-bold leading-[1.5] text-[#0F2C48] sm:text-[47px] lg:text-[56px]"
-          >
+          ><small aria-hidden="true" dir="ltr" className="inline-block ml-3 align-middle text-sm font-bold tabular-nums text-brand-accent-dark sm:text-lg">08</small> 
             نتائج المرضى
           </h2>
 

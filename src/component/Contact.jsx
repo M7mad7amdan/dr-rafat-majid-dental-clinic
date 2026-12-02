@@ -769,6 +769,7 @@ useEffect(() => {
               style={headingFont}
             >
               <strong className="flex items-center gap-5 font-extrabold">
+                <small aria-hidden="true" dir="ltr" className="inline-block ml-3 align-middle text-sm font-bold tabular-nums text-brand-accent-dark sm:text-lg">10</small>
                 موعدك
                 <motion.i
                   aria-hidden="true"

@@ -216,7 +216,7 @@ export default function Specialists() {
             <h2
               id="specialists-heading"
               className="text-[clamp(2rem,5vw,3.6rem)] font-bold leading-[1.4]"
-            >
+            ><small aria-hidden="true" dir="ltr" className="inline-block ml-3 align-middle text-sm font-bold tabular-nums text-brand-accent-dark sm:text-lg">05</small> 
               الأطباء والأخصائيون
             </h2>
           </div>

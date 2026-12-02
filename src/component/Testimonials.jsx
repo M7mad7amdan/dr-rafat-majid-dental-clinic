@@ -474,7 +474,7 @@ export default function Testimonials() {
           <h2
             id="testimonials-heading"
             className="text-[30px] font-extrabold leading-[1.4] text-[#0F2C48] sm:text-5xl lg:text-[60px]"
-          >
+          ><small aria-hidden="true" dir="ltr" className="inline-block ml-3 align-middle text-sm font-bold tabular-nums text-brand-accent-dark sm:text-lg">09</small> 
             كلمات تعبّر عن الثقة
           </h2>
 

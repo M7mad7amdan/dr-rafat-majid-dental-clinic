@@ -80,6 +80,11 @@ export default function Hero() {
 
             <div
               aria-hidden="true"
+              className="absolute bottom-0 left-0 h-[76%] w-[48%] bg-[#F7F1E8]/20 backdrop-blur-[5px] [mask-image:radial-gradient(ellipse_at_20%_65%,black_15%,rgba(0,0,0,0.8)_40%,transparent_78%)] lg:h-[85%] lg:w-[49%] lg:backdrop-blur-[6px]"
+            />
+
+            <div
+              aria-hidden="true"
               className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#F7F1E8]/25 to-transparent"
             />
           </div>
@@ -183,11 +188,6 @@ export default function Hero() {
         aria-labelledby="clinic-vision-title"
         className="relative overflow-hidden border-y border-brand-border bg-brand-surface px-6 py-16 text-brand-primary sm:px-10 sm:py-20 lg:px-16 lg:py-28"
       >
-        {/* <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -left-40 -top-40 h-[400px] w-[400px] rounded-full border border-brand-accent/15"
-        /> */}
-
         <div className="relative mx-auto grid max-w-[1400px] gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
           <motion.div
             {...reveal()}
@@ -200,7 +200,7 @@ export default function Hero() {
             <h2
               id="clinic-vision-title"
               className="text-4xl font-bold leading-[1.4] sm:text-5xl lg:text-6xl"
-            >
+            ><small aria-hidden="true" dir="ltr" className="inline-block ml-3 align-middle text-sm font-bold tabular-nums text-brand-accent-dark sm:text-lg">02</small> 
               رؤيتنا
             </h2>
 
@@ -223,9 +223,9 @@ export default function Hero() {
 
           <motion.div
             {...reveal(0.15)}
-            className="space-y-6 text-[16px] font-medium leading-[2.15] text-brand-muted sm:text-lg lg:text-[19px]"
+            className="space-y-6 text-[16px] leading-[2.15] text-brand-muted sm:text-lg lg:text-[19px]"
           >
-            <p>
+            <p className="font-semibold">
               عيادات الدكتور رأفت ماجد تجمع بين العلم
               والخبرة السريرية وتقنيات طبّ الأسنان الرقمي
               الحديثة. نبدأ بالاستماع إليك لنفهم ما يزعجك
@@ -236,7 +236,7 @@ export default function Hero() {
               كلّما أمكن.
             </p>
 
-            <p>
+            <p className="font-bold">
               وراحتك تبدأ من لحظة حجز موعدك. نهتمّ بوقتك،
               وبدفء الاستقبال، وبأجواء العيادة حتى
               رائحتها. وأثناء العلاج، نوضّح لك كل خطوة
@@ -247,6 +247,11 @@ export default function Hero() {
             </p>
           </motion.div>
         </div>
+
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-3 mx-auto h-[8px] w-[88%] max-w-[1400px] rounded-full border border-[#E2D5C3] bg-[#F1EADA] sm:h-[10px]"
+        />
       </section>
     </>
   );

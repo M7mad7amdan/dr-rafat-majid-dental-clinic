@@ -94,7 +94,7 @@ function CertificateGallery({ dialogRef, index, setIndex, reduced, galleryOpen }
         <div className="mb-5 flex items-start justify-between gap-4 border-b border-brand-border pb-5">
           <div>
             <p className="mb-1 text-xs font-semibold text-brand-accent-dark">د. رأفت ماجد</p>
-            <h3 id="certificate-gallery-title" className="text-2xl font-bold sm:text-3xl">الشهادات والخبرات</h3>
+            <h3 id="certificate-gallery-title" className="text-2xl font-bold sm:text-3xl"><small aria-hidden="true" dir="ltr" className="inline-block ml-3 align-middle text-sm font-bold tabular-nums text-brand-accent-dark sm:text-lg">04</small> الشهادات والخبرات</h3>
           </div>
           <button type="button" autoFocus onClick={() => dialogRef.current?.close()} aria-label="إغلاق معرض الشهادات" className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-brand-border bg-white transition-colors hover:bg-brand-cream focus-visible:outline-2 focus-visible:outline-brand-accent-dark"><X size={23} /></button>
         </div>
@@ -165,7 +165,7 @@ export default function DoctorProfile() {
         <motion.div {...reveal()} className="mb-10 flex items-center gap-4 border-b border-brand-border pb-5 lg:mb-16"><div className="h-px w-10 bg-brand-accent" /><p className="text-sm font-bold text-brand-accent-dark sm:text-base">تعرّف على طبيبك</p></motion.div>
         <div className="mx-auto w-full max-w-[1000px]">
           <motion.div {...reveal(0.16)}>
-            <h2 id="doctor-profile-title" className="text-[clamp(2.1rem,5vw,4rem)] font-bold leading-[1.4]">د. رأفت ماجد</h2>
+            <h2 id="doctor-profile-title" className="text-[clamp(2.1rem,5vw,4rem)] font-bold leading-[1.4]"><small aria-hidden="true" dir="ltr" className="inline-block ml-3 align-middle text-sm font-bold tabular-nums text-brand-accent-dark sm:text-lg">03</small> د. رأفت ماجد</h2>
             <motion.div initial={reduced ? false : { scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={{ once: true }} transition={{ duration: reduced ? 0 : 0.9, ease }} className="mt-4 h-[2px] w-24 origin-right bg-brand-accent" />
             <p className="mt-6 text-lg font-bold leading-9 text-brand-accent-dark sm:text-xl">خرّيج كلية طب الأسنان، جامعة عين شمس – مصر</p>
             <p className="mt-2 text-base font-semibold leading-8 sm:text-lg">مؤسّس عيادات د. رأفت ماجد لطب وتجميل وزراعة الأسنان – رام الله</p>

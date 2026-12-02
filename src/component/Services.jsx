@@ -262,7 +262,7 @@ export default function Services() {
       <div className="mx-auto max-w-7xl px-4 sm:px-8 lg:px-10">
         <motion.header initial={reducedMotion ? false : { opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: reducedMotion ? 0 : 0.65 }} className="mx-auto max-w-3xl text-center">
           <p className="mb-4 text-lg font-semibold text-[#805B43] sm:text-xl">خدمات عيادتنا</p>
-          <h2 id="services-heading" className="text-[clamp(1.3rem,3vw,2.25rem)] font-bold leading-[1.65]">
+          <h2 id="services-heading" className="text-[clamp(1.3rem,3vw,2.25rem)] font-bold leading-[1.65]"><small aria-hidden="true" dir="ltr" className="inline-block ml-3 align-middle text-sm font-bold tabular-nums text-brand-accent-dark sm:text-lg">07</small> 
             كل ابتسامة تستحق عناية خاصة
           </h2>
           <p className="mx-auto mt-5 max-w-2xl text-sm leading-8 text-[#625E58] sm:text-base">
